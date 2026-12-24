@@ -936,3 +936,39 @@ class TestReconnectAndDisconnectFlow:
             ]
 
         asyncio.run(run_test())
+
+
+class TestRespawnChoice:
+    def test_guided_respawn_claims_hex_and_reports_it(self):
+        gs = make_game(1)
+        sid = next(iter(gs.spirits))
+        fid = next(iter(gs.factions))
+        gs.spirits[sid].guide_faction(fid)
+        gs.factions[fid].guiding_spirit = sid
+        gs.respawn_pending[sid] = fid
+        q, r = neutral_hexes(gs, 1)[0]
+
+        error, events = gs.submit_respawn_choice(sid, q, r)
+
+        assert error is None
+        assert events[0]["type"] == "faction_respawned"
+        assert gs.hex_map.ownership[(q, r)] == fid
+        assert not gs.respawn_pending
+
+    def test_full_ai_games_finish(self):
+        """All-AI games in both eras run to game over; a stalled loop fails."""
+        import random
+
+        async def play(seed):
+            random.seed(seed)
+            server = GameServer()
+            room = GameRoom("TEST")
+            room.ai_player_count = 4
+            room.play_era2 = bool(seed % 2)
+            server.rooms["TEST"] = room
+            await server._start_game(room)
+            await asyncio.wait_for(room.game_loop_task, 20)
+            return room.game_state.phase
+
+        for seed in range(20):
+            assert asyncio.run(play(seed)) == Phase.GAME_OVER

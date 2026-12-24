@@ -791,13 +791,13 @@ class GameState:
         faction_id = self.respawn_pending[spirit_id]
         old_owner = self.hex_map.ownership.get(hex_coord)
         self.hex_map.claim_hex(hex_coord, faction_id)
-        self._handle_territory_change(old_owner, faction_id, hex_coord, events)
         del self.respawn_pending[spirit_id]
         events = [{
             "type": "faction_respawned",
             "faction": faction_id,
             "hex": {"q": q, "r": r},
         }]
+        self._handle_territory_change(old_owner, faction_id, hex_coord, events)
         if not self.respawn_pending:
             self.phase = Phase.SCORING
         return None, events
