@@ -10,7 +10,6 @@ Usage:
 
 import sys
 import asyncio
-import pygame  # noqa: F401 — must be top-level so Pygbag pre-loads pygame-wasm
 
 
 async def main():
@@ -31,13 +30,6 @@ async def main():
             import traceback
             tb = traceback.format_exc()
             print(tb)
-            # In WASM, show error as a browser alert so it's always visible
-            if sys.platform == "emscripten":
-                try:
-                    import js
-                    js.alert("Impetus error:\n" + tb[-800:])
-                except Exception:
-                    pass
     elif args[0] == "replay":
         if len(args) < 2:
             print(__doc__)

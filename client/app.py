@@ -138,8 +138,6 @@ class App:
         return self.display_mode == "fullscreen"
 
     def _save_display_settings(self) -> None:
-        if sys.platform == "emscripten":
-            return
         self.settings["display_mode"] = self.display_mode
         self.settings["fullscreen"] = self.fullscreen
         self.settings["windowed_size"] = [self.windowed_size[0], self.windowed_size[1]]
@@ -162,8 +160,6 @@ class App:
 
     def _position_window(self, size: tuple[int, int]) -> None:
         """Place the current SDL window predictably after a mode switch."""
-        if sys.platform == "emscripten":
-            return
         try:
             from pygame._sdl2.video import Window
             window = Window.from_display_module()
@@ -184,27 +180,22 @@ class App:
             pass
 
     def _apply_display_mode(self) -> pygame.Surface:
-        if sys.platform == "emscripten":
-            # SCALED conflicts with the CSS resize handler in WASM; use 0.
-            flags = 0
-            size = (SCREEN_WIDTH, SCREEN_HEIGHT)
-        else:
-            flags = 0
-            size = self.windowed_size
-            if self.display_mode == "windowed":
-                flags |= pygame.RESIZABLE
-                os.environ["SDL_VIDEO_CENTERED"] = "1"
-                os.environ.pop("SDL_VIDEO_WINDOW_POS", None)
-            elif self.display_mode == "borderless":
-                flags |= pygame.NOFRAME
-                size = self._get_fullscreen_size()
-                os.environ["SDL_VIDEO_CENTERED"] = "0"
-                os.environ["SDL_VIDEO_WINDOW_POS"] = "0,0"
-            elif self.display_mode == "fullscreen":
-                flags |= pygame.FULLSCREEN
-                size = self._get_fullscreen_size()
-                os.environ["SDL_VIDEO_CENTERED"] = "0"
-                os.environ.pop("SDL_VIDEO_WINDOW_POS", None)
+        flags = 0
+        size = self.windowed_size
+        if self.display_mode == "windowed":
+            flags |= pygame.RESIZABLE
+            os.environ["SDL_VIDEO_CENTERED"] = "1"
+            os.environ.pop("SDL_VIDEO_WINDOW_POS", None)
+        elif self.display_mode == "borderless":
+            flags |= pygame.NOFRAME
+            size = self._get_fullscreen_size()
+            os.environ["SDL_VIDEO_CENTERED"] = "0"
+            os.environ["SDL_VIDEO_WINDOW_POS"] = "0,0"
+        elif self.display_mode == "fullscreen":
+            flags |= pygame.FULLSCREEN
+            size = self._get_fullscreen_size()
+            os.environ["SDL_VIDEO_CENTERED"] = "0"
+            os.environ.pop("SDL_VIDEO_WINDOW_POS", None)
         screen = pygame.display.set_mode(size, flags)
         if self.display_mode == "windowed":
             self.windowed_size = screen.get_size()
@@ -232,7 +223,7 @@ class App:
             self.set_display_mode("fullscreen")
 
     def _handle_window_resize(self, size: tuple[int, int]) -> None:
-        if self.display_mode != "windowed" or sys.platform == "emscripten":
+        if self.display_mode != "windowed":
             return
         width = max(960, int(size[0]))
         height = max(640, int(size[1]))
