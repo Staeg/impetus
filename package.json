@@ -1,0 +1,28 @@
+{
+  "name": "impetus",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "size": "node tools/size.mjs",
+    "playtest": "node tools/playtest.mjs"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "preact": "^11.3.0",
+    "three": "^0.188.0",
+    "trystero": "^0.27.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

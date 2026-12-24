@@ -1,32 +1,17 @@
 # Impetus
 
-A multiplayer turn-based strategy game built with PyGame and Python. Players take on the role of spirits who indirectly control factions on a hex grid, competing to reach 100 victory points through guidance, influence, and worship.
+A turn-based strategy game about unseen spirits steering six peoples on islands raised from the void. It runs entirely in the browser: alone against the computer, or with friends by room code. There is no server. After the first visit it also works offline.
 
-## Running the Game
-
-### Start a server
+The rules are in [docs/RULES.md](docs/RULES.md), and in the game's own codex.
 
 ```bash
-python main.py server
+npm install
+npm run dev       # local page with live reload
+npm test          # unit tests
+npm run build     # production build in dist/
+npm run playtest  # plays the build in Chrome and checks layout, buttons, speed and rooms
 ```
 
-By default the server listens on `localhost:8765`. To bind to a specific host and port:
+Every push to `master` that passes the tests and the size budget is published to GitHub Pages. This needs Settings > Pages > Source set to "GitHub Actions" once.
 
-```bash
-python main.py server 0.0.0.0 9000
-```
-
-A single server process can host multiple concurrent game rooms.
-
-### Start a client
-
-```bash
-python main.py
-```
-
-This launches the PyGame client and connects to `localhost:8765`. To connect to a remote server:
-
-```bash
-python main.py client <host> <port>
-
-For full rules, see `Impetus v5.md`. For technical details, see `ARCHITECTURE.md`.
+The earlier Python version is in the git history, tagged `python-final`.
