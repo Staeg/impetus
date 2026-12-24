@@ -6,17 +6,19 @@ import { AGENDAS, type Agenda, type Option, type State } from "../rules/types";
 import { AGENDA, IDOL, list, people, signed } from "../game/names";
 import { touching } from "../rules/board";
 import type { App, Step } from "./app";
-import { AgendaIcon, Crest, Icon, IdolIcon, Sigil, useApp } from "./parts";
+import { AgendaIcon, Crest, Icon, IdolIcon, Wisp, useApp } from "./parts";
 
 const LABEL: Record<string, string> = { guide: "Guide", idol: "Idol", place: "Place", agenda: "Agenda", mod: "Modifier", side: "Side", ground: "Battleground", card: "Card", remove: "Take out", add: "Put in", hex: "Place" };
 
-function question(s: State, x: Step): string {
+function question(app: App, s: State, x: Step): string {
   const { d, part } = x, f = d.faction && people(s, d.faction), foe = d.war && `the ${NAMES[d.war.a]} and the ${NAMES[d.war.b]}`;
   switch (part.id) {
     case "guide": return part.options[0].swell ? "Nobody can be guided this turn" : "Which people will you guide?";
     case "idol": return "Which idol will you place?";
     case "place": return `Where in the void will it wait?`;
-    case "agenda": return d.kind === "restrain" ? `What will the ${f} not do?` : d.kind === "spoils" ? `Spoils of war for the ${f}` : `What will the ${f} do?`;
+    case "agenda":
+      if (app.card === "expand" && app.spots.length > 1) return d.kind === "spoils" ? `Which land will the ${f} take?` : `Where will the ${f} expand?`;
+      return d.kind === "restrain" ? `What will the ${f} not do?` : d.kind === "spoils" ? `Spoils of war for the ${f}` : `What will the ${f} do?`;
     case "mod": return `How will the ${f} change?`;
     case "side": return d.kind === "winner" ? `Who wins the war between ${foe}?` : `Who will you support between ${foe}?`;
     case "ground": return `Where will ${foe} fight?`;
@@ -37,15 +39,6 @@ function outlook(s: State, b: Biome, a: Agenda, spoils: boolean): string {
 
 const Card = ({ id, on, onClick, icon, name, text }: { id: string; on: boolean; onClick: () => void; icon?: preact.ComponentChildren; name: string; text: string }) =>
   <button id={id} class="card" aria-pressed={on} onClick={onClick}><b>{icon}{name}</b><small>{text}</small></button>;
-
-const Places = ({ app, x }: { app: App; x: Step }) => {
-  const spots = app.spots, at = spots.indexOf(app.pickOf(x) ?? -1);
-  return <div class="places">
-    <button id="place-prev" class="icon" aria-label="Previous place" onClick={() => app.cycle(-1)}><Icon name="left" /></button>
-    <span>{at < 0 ? `Point at one of ${spots.length} white lights` : `Place ${at + 1} of ${spots.length}`}</span>
-    <button id="place-next" class="icon" aria-label="Next place" onClick={() => app.cycle(1)}><Icon name="right" /></button>
-  </div>;
-};
 
 const why = (s: State, b: Biome, me: number, barred: Biome[]) => {
   const f = s.factions[b];
@@ -70,13 +63,12 @@ function Options({ app, x, s }: { app: App; x: Step; s: State }) {
       const kinds = AGENDAS.filter((a) => o.some((p) => p.agenda === a)), chosen = app.card ?? (picked === null ? null : o[picked].agenda);
       const pool = d.faction && s.factions[d.faction].pool;
       const text = (a: Agenda) => part.id === "agenda" && d.kind !== "restrain" ? outlook(s, d.faction!, a, d.kind === "spoils") : part.id === "add" ? AGENDA[a].short : `${pool!.filter((p) => p === a).length} of 4 in the pool`;
-      return <><div class="cards">{kinds.map((a) => <Card key={a} id={`card-${a}`} on={a === chosen} onClick={() => app.hold(a)} icon={<AgendaIcon a={a} />} name={AGENDA[a].name} text={text(a)} />)}</div>
-        {app.card === "expand" && app.spots.length > 1 && <Places app={app} x={x} />}</>;
+      return <div class="cards">{kinds.map((a) => <Card key={a} id={`card-${a}`} on={a === chosen} onClick={() => app.hold(a)} icon={<AgendaIcon a={a} />} name={AGENDA[a].name} text={text(a)} />)}</div>;
     }
     case "mod": return <div class="cards">{o.map((p, i) => <Card key={p.mod} id={`mod-${p.mod}`} on={i === picked} onClick={() => app.pick(i)} icon={<AgendaIcon a={p.mod!} />} name={`+1 ${AGENDA[p.mod!].name}`} text={{ trade: "+1 gold and Regard per other trader", steal: "+1 gold stolen, −1 more Regard", expand: "1 gold cheaper, +1 gold when it fails" }[p.mod!]} />)}</div>;
     case "card": return <div class="cards wide">{o.map((p, i) => <Card key={p.card} id={`pick-${i}`} on={i === picked} onClick={() => app.pick(i)} name={p.card!} text={(SHAPES[p.card!] ?? ADAPTS[p.card!])[1]} />)}</div>;
     case "side": return <div class="cards">{o.map((p, i) => <Card key={p.faction} id={`side-${i}`} on={i === picked} onClick={() => app.pick(i)} icon={<Crest b={p.faction!} size={22} />} name={people(s, p.faction!)} text={side(s, p, d.faction!)} />)}</div>;
-    default: return <Places app={app} x={x} />;
+    default: return null; // places are chosen on the map, where they are lit
   }
 }
 const side = (s: State, p: Option, mine: Biome) => `Power ${power(s, p.faction!)}${p.faction === mine ? ", your people" : ""}`;
@@ -95,7 +87,7 @@ export function Tray() {
   const commits = steps.some((y) => y.part.id === "agenda" && y.d.kind !== "restrain" && (app.pickOf(y) ?? -1) >= 0 && y.part.options[app.pickOf(y)!].agenda === "change");
   return <section id="tray" data-ui aria-label="Your choices">
     {steps.length > 1 && <ol class="steps">{steps.map((y, i) => <li key={i}><button id={`step-${i}`} aria-current={i === app.at ? "step" : undefined} class={app.pickOf(y) === null ? "" : "done"} onClick={() => app.go(i)}>{app.pickOf(y) !== null && <Icon name="check" size={14} />}{LABEL[y.part.id]}{y.d.war && ` ${NAMES[y.d.war.a]}–${NAMES[y.d.war.b]}`}</button></li>)}</ol>}
-    <h2><Sigil player={app.me} />{question(s, x)}</h2>
+    <h2><Wisp player={app.me} />{question(app, s, x)}</h2>
     <Options app={app} x={x} s={s} />
     {app.note && <p class="note" role="alert">{app.note}</p>}
     <button id="confirm" class="main" disabled={!app.ready} onClick={() => void app.confirm()}>{commits ? "Commit to Change" : "Confirm"}</button>

@@ -1,54 +1,93 @@
-/** Small hand-shaped models, written as code: idols, shrine, bridge, banner and the dwarves. */
+/** Small hand-shaped models, written as code: idols, bridge, banner and the dwarves. */
 import { rgb } from "./biomes";
 import { Mesher, shade, type MeshData, type V3 } from "./mesher";
 
 const stone = rgb(0xb9b4c4), stoneDark = rgb(0x8b86a0);
 const steel = rgb(0xdfe7f2), gold = rgb(0xffc93d), goldDark = rgb(0xd99a1e), wood = rgb(0x8a5f3c);
 
-function plinth(m: Mesher) {
-  m.prism(0, 0, -0.06, 0.02, 0.15, 0.145, 10, stoneDark, stone);
-  m.prism(0, 0, 0.02, 0.055, 0.115, 0.105, 10, stone, stone);
-}
+const PAINT = 1, LIGHT = 2;
+const chalk: [number, number, number] = [1, 1, 1], timber = rgb(0x8d5c3a), bark = rgb(0x5c3a2a), bone = rgb(0xf6ead0);
 
+/**
+ * Idols are totems: carved faces stacked on a post, looking out over +Z. Battle wears horns and tusks, Affluence is a
+ * round-bellied hoarder with a gold disc, Sprawl spreads wings and sprouts. aux.x marks what takes the spirit's colour.
+ */
 export function idolModel(kind: "battle" | "affluence" | "sprawl"): MeshData {
   const m = new Mesher();
-  plinth(m);
+  const as = (part: number, f: () => void) => { m.base = part; f(); m.base = 0; };
+  const both = (f: (s: number) => void) => { f(-1); f(1); };
+  const band = (y: number, r: number, h = 0.026) => as(PAINT, () => m.prism(0, 0, y, y + h, r, r, 8, chalk, chalk, { turn: 0.39, dark: 0.85 }));
+  const eyes = (y: number, z: number, apart: number, r: number) => both((s) => {
+    m.blob([s * apart, y, z - 0.006], [r * 1.5, r * 1.5, r], bark, { detail: 0, lump: 0, dark: 0.8 });
+    as(LIGHT, () => m.blob([s * apart, y, z + r * 0.45], [r, r, r * 0.8], chalk, { detail: 0, lump: 0, dark: 0.9 }));
+  });
+  /** One carved face on the post. */
+  const face = (y: number, h: number, r: number, wood = timber) => {
+    m.prism(0, 0, y, y + h, r * 0.96, r * 1.04, 8, wood, wood, { turn: 0.39 });
+    as(PAINT, () => m.box([0, y + h * 0.82, r * 0.92], [r * 1.75, h * 0.17, r * 0.5], chalk));
+    as(PAINT, () => m.box([0, y + h * 0.5, -r * 0.92], [r * 0.7, h * 0.8, r * 0.3], chalk)); // a stripe down the back
+    eyes(y + h * 0.58, r * 0.96, r * 0.46, r * 0.19);
+  };
+  const jaw = (y: number, r: number, wide: number) => {
+    m.box([0, y, r * 0.98], [wide, 0.034, 0.03], bark);
+    for (let i = 0; i < 4; i++) m.box([(i - 1.5) * wide * 0.23, y + 0.002, r * 0.98 + 0.014], [wide * 0.14, 0.02, 0.012], bone);
+  };
+  m.prism(0, 0, -0.06, 0.02, 0.15, 0.145, 10, stoneDark, stone);
+  as(LIGHT, () => m.prism(0, 0, 0.012, 0.03, 0.128, 0.122, 10, chalk));
+  m.prism(0, 0, 0.02, 0.055, 0.112, 0.1, 10, stone, stone);
+
   if (kind === "battle") {
-    for (const s of [-1, 1]) {
-      const z = s * 0.018;
-      m.prism(-s * 0.125, z, 0.05, 0.13, 0.016, 0.016, 4, rgb(0x6b3b2b), undefined, { lean: [s * 0.05, 0] });
-      m.prism(-s * 0.075, z, 0.13, 0.4, 0.034, 0.024, 4, steel, undefined, { lean: [s * 0.175, 0], dark: 0.8 });
-      m.prism(s * 0.1, z, 0.4, 0.47, 0.024, 0, 4, steel, undefined, { lean: [s * 0.045, 0] });
-      m.box([-s * 0.075, 0.135, z], [0.11, 0.026, 0.04], gold);
-    }
+    face(0.05, 0.17, 0.08, bark); jaw(0.09, 0.08, 0.09);
+    band(0.218, 0.092);
+    face(0.244, 0.2, 0.09); jaw(0.288, 0.09, 0.11);
+    both((s) => {
+      m.prism(s * 0.05, 0.1, 0.275, 0.36, 0.013, 0.002, 5, bone, undefined, { lean: [s * 0.02, 0.022] });
+      // Horns: out, then up, tipped with paint.
+      m.prism(s * 0.07, 0, 0.4, 0.435, 0.036, 0.032, 6, bone, undefined, { lean: [s * 0.075, 0] });
+      m.prism(s * 0.145, 0, 0.42, 0.5, 0.034, 0.026, 6, bone, undefined, { lean: [s * 0.035, 0.01] });
+      as(PAINT, () => m.prism(s * 0.18, 0.01, 0.5, 0.6, 0.027, 0, 6, chalk, undefined, { lean: [-s * 0.01, 0.02] }));
+      as(PAINT, () => m.box([s * 0.078, 0.33, 0.05], [0.012, 0.06, 0.05], chalk));
+    });
+    as(PAINT, () => { for (let i = 0; i < 3; i++) m.prism(0, 0.045 - i * 0.045, 0.44, 0.57 - i * 0.025, 0.03, 0, 4, chalk); });
   } else if (kind === "affluence") {
-    const at: [number, number, number][] = [[-0.045, 0.02, 6], [0.06, 0.035, 4], [0.015, -0.055, 8]];
-    for (const [x, z, n] of at)
-      for (let i = 0; i < n; i++) {
-        const y = 0.055 + i * 0.036, o = Math.sin(i * 2.3 + x * 40) * 0.008;
-        m.prism(x + o, z - o, y, y + 0.03, 0.062, 0.062, 10, i % 2 ? goldDark : gold, gold, { turn: i });
-      }
+    m.blob([0, 0.155, 0], [0.135, 0.125, 0.125], timber, { lump: 0.03, dark: 0.6 });
+    // The hoard it clutches.
+    const disc = (y: number, z: number, r: number, c: typeof gold) => { for (let i = 0; i < 10; i++) { const a = i * 0.6283, b = a + 0.6283; m.tri([Math.cos(a) * r, y + Math.sin(a) * r, z], [Math.cos(b) * r, y + Math.sin(b) * r, z], [0, y, z + 0.016], [0, 0.2, 1], c); } };
+    disc(0.15, 0.124, 0.075, goldDark); disc(0.15, 0.134, 0.05, gold);
+    both((s) => as(PAINT, () => { m.box([s * 0.105, 0.17, 0.085], [0.05, 0.05, 0.1], chalk, s * -0.5); m.box([s * 0.08, 0.135, 0.13], [0.045, 0.028, 0.03], chalk); }));
+    as(PAINT, () => m.box([0, 0.17, -0.115], [0.07, 0.17, 0.035], chalk));
+    band(0.258, 0.115, 0.03);
+    m.prism(0, 0, 0.285, 0.41, 0.105, 0.115, 8, timber, timber, { turn: 0.39 });
+    both((s) => {
+      m.prism(s * 0.05, 0.095, 0.31, 0.39, 0.047, 0.047, 8, gold, gold);
+      as(LIGHT, () => m.blob([s * 0.05, 0.352, 0.14], [0.024, 0.026, 0.014], chalk, { detail: 0, lump: 0, dark: 0.9 }));
+      as(PAINT, () => m.prism(s * 0.085, 0, 0.4, 0.49, 0.04, 0, 5, chalk, undefined, { lean: [s * 0.03, 0] }));
+    });
+    m.prism(0, 0.125, 0.345, 0.3, 0.02, 0, 4, gold, undefined, { lean: [0, 0.025] });
+    as(PAINT, () => m.prism(0, 0, 0.41, 0.435, 0.12, 0.1, 8, chalk, chalk, { turn: 0.39 }));
+    m.prism(0, 0, 0.435, 0.462, 0.066, 0.06, 8, goldDark, gold); m.prism(0, 0, 0.462, 0.49, 0.045, 0.04, 8, goldDark, gold);
   } else {
     const leaf = rgb(0x4fe08a), leafDark = rgb(0x27a868);
-    m.prism(0, 0, 0.05, 0.22, 0.03, 0.02, 6, wood);
-    const arms: [number, number, number][] = [[-0.12, 0.32, 0.02], [0.13, 0.35, -0.02], [0, 0.44, 0], [0.04, 0.27, 0.1]];
-    arms.forEach(([x, y, z], i) => {
-      m.prism(0, 0, 0.18, y, 0.017, 0.01, 5, wood, undefined, { lean: [x, z] });
-      m.blob([x, y + 0.02, z], [0.068, 0.042, 0.058], i % 2 ? leafDark : leaf, { seed: i + 3 });
+    face(0.05, 0.15, 0.072, bark);
+    band(0.198, 0.082);
+    m.prism(0, 0, 0.224, 0.33, 0.064, 0.066, 8, timber, timber, { turn: 0.39 });
+    // Wings: long painted feathers, highest at the shoulder.
+    both((s) => {
+      as(PAINT, () => { for (let i = 0; i < 4; i++) { const y = 0.325 - i * 0.034, l = 0.235 - i * 0.034, k = i % 2 ? 0.72 : 1;
+        for (const o of [1, -1]) m.quad([s * 0.04, y - 0.016, 0.012 * o + 0.01], [s * 0.04, y + 0.022, 0.012 * o + 0.01], [s * l, y + 0.06, -0.02 + 0.004 * o], [s * (l + 0.012), y + 0.012, -0.02 + 0.004 * o], [0, 0.5 * o, o], [k, k, k]); } });
+      m.prism(s * 0.05, 0, 0.33, 0.362, 0.022, 0.016, 5, timber, undefined, { lean: [s * 0.12, -0.01] });
     });
+    band(0.33, 0.078, 0.022);
+    face(0.352, 0.13, 0.076);
+    m.prism(0, 0.07, 0.425, 0.385, 0.028, 0, 4, gold, undefined, { lean: [0, 0.075] });
+    // It sprouts.
+    const arms: [number, number, number][] = [[-0.07, 0.565, 0], [0.075, 0.58, -0.01], [0, 0.62, -0.02]];
+    arms.forEach(([x, y, z], i) => {
+      m.prism(0, 0, 0.47, y, 0.014, 0.008, 5, wood, undefined, { lean: [x, z] });
+      m.blob([x, y + 0.01, z], [0.052, 0.034, 0.046], i % 2 ? leafDark : leaf, { seed: i + 3 });
+    });
+    as(PAINT, () => both((s) => m.prism(s * 0.045, 0.03, 0.475, 0.55, 0.022, 0, 4, chalk, undefined, { lean: [s * 0.03, 0.01] })));
   }
-  return m.data();
-}
-
-export function shrineModel(): MeshData {
-  const m = new Mesher();
-  m.prism(0, 0, -0.06, 0.03, 0.17, 0.16, 8, stoneDark, stone, { turn: 0.39 });
-  for (const s of [-1, 1]) {
-    m.prism(s * 0.095, 0, 0.03, 0.3, 0.03, 0.024, 5, stone, undefined, { lean: [-s * 0.012, 0] });
-    m.box([s * 0.115, 0.335, 0], [0.09, 0.03, 0.07], stone, s * 0.12);
-  }
-  m.box([0, 0.315, 0], [0.24, 0.035, 0.06], stone);
-  m.box([0, 0.045, 0.05], [0.1, 0.03, 0.05], stoneDark);
   return m.data();
 }
 

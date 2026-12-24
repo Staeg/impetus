@@ -18,7 +18,7 @@ for (const [name, part, filter] of [["early", 0.25, "colour"], ["middle", 0.6, "
     stage.canvas.style.filter = filter;
     stage.frame(world.outline(), { top: 10, bottom: 10, left: 10, right: 10 }, true);
     const at = ([q, r]) => { const v = stage.camera.position.clone().set(Math.sqrt(3) * (q + r / 2), 0, 1.5 * r).project(stage.camera); return [Math.round(((v.x + 1) / 2) * 1600), Math.round(((1 - v.y) / 2) * 900)]; };
-    const biomes = Object.keys(s.factions), names = ["circle", "star", "square", "diamond"];
+    const biomes = Object.keys(s.factions), names = ["teal", "amber", "pink", "lime"];
     return { era: s.era, factions: biomes.map((b) => `${b}: ${s.factions[b].race}, guide ${names[s.factions[b].guide] ?? "-"} (${s.factions[b].guide === null ? "" : s.players[s.factions[b].guide].influence}), worships ${names[s.factions[b].worship] ?? "-"}, lands ${Object.entries(s.owner).filter(([, o]) => o === b).map(([k]) => at(k.split(",").map(Number)).join("/")).join(" ")}`), idols: s.idols.map((i) => `${i.kind} ${names[i.owner]} at ${at(i.hex).join("/")}`), wars: s.wars.map((w) => `${w.a}-${w.b}`), regard: biomes.flatMap((a, i) => biomes.slice(i + 1).map((c) => [a, c, s.factions[a].regard[c]])).filter((x) => x[2]).map((x) => x.join(" ")) };
   }, [part, FILTER[filter]]);
   await page.waitForTimeout(1800); await page.screenshot({ path: `playtest/clarity/${name}.png` });

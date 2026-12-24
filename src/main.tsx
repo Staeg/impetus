@@ -1,6 +1,6 @@
-import "@fontsource/marcellus/latin-400.css";
-import "@fontsource/figtree/latin-500.css";
-import "@fontsource/figtree/latin-700.css";
+import "@fontsource/modern-antiqua/latin-400.css";
+import "@fontsource/proza-libre/latin-500.css";
+import "@fontsource/proza-libre/latin-700.css";
 import "./ui/style.css";
 import { render } from "preact";
 import { Stage } from "./world/stage";

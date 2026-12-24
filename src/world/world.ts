@@ -8,19 +8,19 @@ import { PADS } from "./field";
 import { Glyphs, type Glyph } from "./glyphs";
 import { centre, hexAt, key, neighbours, type Hex } from "./hex";
 import { Island } from "./island";
-import { landMaterial, shared, toGeometry } from "./materials";
-import { bridgeModel, garlandModel, idolModel, shrineModel, skyshipModel } from "./models";
+import { landMaterial, shared, toGeometry, totemMaterial } from "./materials";
+import { bridgeModel, garlandModel, idolModel, skyshipModel } from "./models";
 import { hash, mix, smooth } from "./noise";
 import { Banners, Crowd, PEOPLES, STILL, type Pose } from "./people";
 import { planShift, Shift, type Lands, type Plan } from "./shift";
 import { Sparks } from "./sparks";
-import { Spirit } from "./spirits";
+import { Spirit, Wisps } from "./spirits";
 import { War } from "./war";
 
 const white = new THREE.Color(1, 1, 1);
 const gilt = new THREE.Color(GILT);
 const kinds: IdolKind[] = ["battle", "affluence", "sprawl"];
-const BRIDGES = 90;
+const BRIDGES = 90, TOTEMS = 80;
 
 /** Something the player can point at: a whole land, a place, or a stretch of border. */
 export interface Choice { id: number; hexes: Hex[]; at: [number, number]; edge?: boolean }
@@ -36,6 +36,7 @@ export class World extends THREE.Group {
   readonly crowds = Object.fromEntries(Object.entries(PEOPLES).map(([k, p]) => [k, new Crowd(p)])) as Record<string, Crowd>;
   readonly banners = new Banners();
   readonly islands = {} as Record<Biome, Island>;
+  readonly wisps = new Wisps();
   readonly spirits = PLAYERS.map((p, i) => new Spirit(p, i));
   readonly lightOf = PLAYERS.map((p) => new THREE.Color(p.light));
   readonly cloth = Object.fromEntries(BIOMES.map((b) => [b, new THREE.Color(CLOTH[b])])) as Record<Biome, THREE.Color>;
@@ -60,9 +61,11 @@ export class World extends THREE.Group {
   shadowsDirty = true;
 
   private owner = new Map<string, Biome>();
-  private mesh: Record<IdolKind | "shrine" | "bridge" | "garland" | "ship", THREE.InstancedMesh>;
+  private mesh: Record<IdolKind | "bridge" | "garland" | "ship", THREE.InstancedMesh>;
   private settledAt = new Map<string, number>();
   private idolAt = new Map<string, number>();
+  /** Whom each people worships, and since when: new wisps gather one by one. */
+  private faith = new Map<Biome, { player: number | null; at: number }>();
   private clash: { players: number[]; biome: Biome; t: number } | null = null;
   private ties: Tie[] = [];
   private shift: Shift | null = null;
@@ -75,17 +78,22 @@ export class World extends THREE.Group {
   constructor() {
     super();
     for (const b of BIOMES) this.add((this.islands[b] = new Island(b)));
-    const solid = landMaterial();
-    const make = (g: THREE.BufferGeometry, n: number) => {
-      const m = new THREE.InstancedMesh(g, solid, n);
+    const solid = landMaterial(), carved = totemMaterial();
+    const make = (g: THREE.BufferGeometry, n: number, material = solid) => {
+      const m = new THREE.InstancedMesh(g, material, n);
       m.count = 0; m.frustumCulled = false; this.add(m);
       return m;
     };
-    this.mesh = {
-      battle: make(toGeometry(idolModel("battle")), 80), affluence: make(toGeometry(idolModel("affluence")), 80), sprawl: make(toGeometry(idolModel("sprawl")), 80),
-      shrine: make(toGeometry(shrineModel()), 6), bridge: make(toGeometry(bridgeModel()), BRIDGES), garland: make(toGeometry(garlandModel()), BRIDGES), ship: make(toGeometry(skyshipModel()), 30),
+    const totem = (kind: IdolKind) => {
+      const g = toGeometry(idolModel(kind));
+      g.setAttribute("spirit", new THREE.InstancedBufferAttribute(new Float32Array(TOTEMS * 4), 4).setUsage(THREE.DynamicDrawUsage));
+      return make(g, TOTEMS, carved);
     };
-    this.add(...Object.values(this.crowds), this.banners, ...this.spirits, this.glyphs, this.sparks);
+    this.mesh = {
+      battle: totem("battle"), affluence: totem("affluence"), sprawl: totem("sprawl"),
+      bridge: make(toGeometry(bridgeModel()), BRIDGES), garland: make(toGeometry(garlandModel()), BRIDGES), ship: make(toGeometry(skyshipModel()), 30),
+    };
+    this.add(...Object.values(this.crowds), this.banners, this.wisps, ...this.spirits, this.glyphs, this.sparks);
   }
 
   get busy() { return this.shift !== null || this.fx.busy || this.wars.some((w) => w.r >= 0); }
@@ -111,7 +119,7 @@ export class World extends THREE.Group {
     this.wars = [];
     this.fx.clear(); this.sparks.hush();
     this.clash = null;
-    this.settledAt.clear(); this.idolAt.clear();
+    this.settledAt.clear(); this.idolAt.clear(); this.faith.clear();
     this.follow(s, false);
     this.regrow();
     for (const w of s.wars) this.startWar(w);
@@ -272,19 +280,19 @@ export class World extends THREE.Group {
     const t = this.time, g = this.glyphs;
     const mute = shared.uMute, want = this.influenceView ? 1 : 0;
     mute.value = Math.abs(mute.value - want) < 0.01 ? want : mix(mute.value, want, 1 - Math.exp(-dt * 9));
-    g.begin(); this.banners.begin();
+    g.begin(); this.banners.begin(); this.wisps.begin();
     for (const c of Object.values(this.crowds)) c.begin();
     if (this.shift?.update(quick, this.swirl, this.landed)) this.shift = null;
     if (this.shift) this.shadowsDirty = true;
     this.drawIdols(t);
-    this.drawWorship();
+    this.drawWorship(t);
     this.drawPeople(t);
     this.drawSpirits(t, dt, quick);
     this.fx.update(quick, g, this.mesh.ship);
     this.drawBorders(quick, t);
     this.drawChoices(t);
     for (const c of Object.values(this.crowds)) c.end();
-    this.banners.end(); g.end();
+    this.banners.end(); this.wisps.end(); g.end();
   }
 
   private swirl = (s: { hex: Hex; mesh: THREE.Group }, k: number) => {
@@ -385,14 +393,17 @@ export class World extends THREE.Group {
         const y = mix(hover, floor, down * down * (3 - 2 * down));
         const size = (many > 3 ? 0.72 : many > 1 ? 0.84 : 1.05) * 1.08 * (0.3 + 0.7 * born) * (idol.ghost ? 0.92 : 1);
         this.o.position.set(x, y, z);
-        this.o.rotation.set(0, (1 - down) * t * 0.5, 0);
+        this.o.rotation.set(0, (1 - down) * 0.55 * Math.sin(t * 0.45 + cx + n), 0); // sways, but always shows its face
         this.o.scale.setScalar(size);
         this.o.updateMatrix();
-        if (count[idol.kind] < 80) this.mesh[idol.kind].setMatrixAt(count[idol.kind]++, this.o.matrix);
         const c = this.lightOf[idol.owner];
         const pays = !!biome && (this.state.era === 2 || this.state.factions[biome].worship !== null);
+        if (count[idol.kind] < TOTEMS) {
+          const at = count[idol.kind]++, m = this.mesh[idol.kind];
+          m.setMatrixAt(at, this.o.matrix);
+          (m.geometry.attributes.spirit as THREE.InstancedBufferAttribute).setXYZW(at, c.r, c.g, c.b, idol.ghost ? 0.8 + 0.4 * Math.sin(t * 5) : pays || !biome ? 0.9 : 0.35);
+        }
         this.glyphs.put("halo", x, y + 0.035, z, 0.62 * size, c, 0.9 * (pays || !biome ? 1 : 0.5), { flat: true });
-        this.glyphs.put(PLAYERS[idol.owner].sigil, x, y + 0.62 * size, z, 0.24, c, idol.ghost ? 0.6 + 0.3 * Math.sin(t * 5) : 1, { back: 0.7, lift: 0.12 });
         if (down < 1) {
           this.glyphs.put("halo", x, y + 0.18, z, 1.5, c, 0.6 * (1 - down));
           this.glyphs.put("halo", x, -0.5, z, 1.4, c, 0.25 * (1 - down), { flat: true });
@@ -401,29 +412,32 @@ export class World extends THREE.Group {
         if (flash > 0.7 && flash < 1.9) this.glyphs.put("halo", x, y + 0.05, z, 0.8 + (flash - 0.7) * 2.4, c, 1.3 * (1 - (flash - 0.7) / 1.2), { flat: true });
       });
     }
-    for (const k of kinds) { this.mesh[k].count = count[k]; this.mesh[k].instanceMatrix.needsUpdate = true; }
+    for (const k of kinds) { this.mesh[k].count = count[k]; this.mesh[k].instanceMatrix.needsUpdate = this.mesh[k].geometry.attributes.spirit.needsUpdate = true; }
   }
 
-  private drawWorship() {
-    let n = 0;
+  /** Worship is a people's own small spirits: wisps in the light of the one they worship, all over their land. */
+  private drawWorship(t: number) {
     const plain = shared.uMute.value;
     for (const b of BIOMES) {
       const f = this.state.factions[b], p = f.worship;
       if (plain > 0.05 && f.guide !== null) for (const h of this.lands[b]) { const [x, z] = centre(...h); this.glyphs.put("fill", x, 0.03, z, 2.02, this.lightOf[f.guide], 0.62 * plain, { flat: true }); }
+      let faith = this.faith.get(b);
+      if (faith?.player !== p) this.faith.set(b, (faith = { player: p, at: faith ? this.event : -1e9 }));
       if (p === null) continue;
-      const ground = this.fieldOf(b), c = this.lightOf[p];
-      this.lands[b].forEach((h, i) => {
-        const [cx, cz] = centre(...h), x = cx + PADS.shrine.x, z = cz + PADS.shrine.z, y = ground(x, z);
-        if (plain > 0.05) this.glyphs.put(PLAYERS[p].sigil, cx, 0.5, cz, 0.85, c, 1.1 * plain, { back: 0.9 * plain, lift: 0.8 });
-        if (!i) {
-          this.o.position.set(x, y, z); this.o.rotation.set(0, 0.35, 0); this.o.scale.setScalar(1.15); this.o.updateMatrix();
-          this.mesh.shrine.setMatrixAt(n++, this.o.matrix);
-          this.glyphs.put(PLAYERS[p].sigil, x, y + 0.24, z, 0.32, c, 1.05, { back: 0.75, lift: 1.3 }); // never hidden by peaks or armies
-        } else this.glyphs.put(PLAYERS[p].sigil, x, y + 0.03, z, 0.42, c, 0.9, { flat: true, back: 0.6 });
-      });
+      const ground = this.fieldOf(b), since = this.event - faith!.at;
+      for (const h of this.lands[b]) {
+        const [cx, cz] = centre(...h), settled = this.event - (this.settledAt.get(key(...h)) ?? -1e9);
+        for (let i = 0; i < 4; i++) {
+          const v = hash(i, h[0] * 7 + h[1], 21), w = hash(i, h[0] - h[1] * 11, 22), phase = v * 40;
+          // One keeps to the clear spot, where nothing hides it, one to a near corner; the others roam the far side.
+          const a = Math.PI * (1.08 + 0.42 * (i - 1) + 0.38 * v), l = 0.34 + 0.28 * w;
+          const x = cx + (i % 3 ? Math.cos(a) * l : i ? (w < 0.5 ? -0.46 : 0.46) : PADS.wisp.x + (v - 0.5) * 0.16) + 0.07 * Math.sin(t * 0.37 + phase);
+          const z = cz + (i % 3 ? Math.sin(a) * l : i ? 0.5 + 0.1 * v : PADS.wisp.z + (w - 0.5) * 0.16) + 0.06 * Math.cos(t * 0.31 + phase);
+          const come = smooth(0, 0.9, since - v * 0.8) * smooth(0.6, 1.4, settled - v * 0.5);
+          this.wisps.put(this.glyphs, x, ground(x, z) + (0.24 + 0.16 * w) * come + 0.035 * Math.sin(t * 0.9 + phase), z, (0.2 + 0.07 * v) * come * (1 + 0.6 * plain), this.lightOf[p], phase);
+        }
+      }
     }
-    this.mesh.shrine.count = n;
-    this.mesh.shrine.instanceMatrix.needsUpdate = true;
   }
 
   private pose: Pose = { ...STILL };

@@ -11,7 +11,7 @@ import type { Biome } from "./biomes";
 export const PADS = {
   idol: { x: 0, z: 0.56, r: 0.25 },
   camp: { x: 0.5, z: 0.17, r: 0.21 },
-  shrine: { x: -0.5, z: 0.17, r: 0.2 },
+  wisp: { x: -0.5, z: 0.17, r: 0.2 },
 } as const;
 export const PAD_Y = 0.07;
 const REACH = 0.85;

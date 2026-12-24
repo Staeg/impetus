@@ -4,7 +4,7 @@ import { CODE_LENGTH, cleanCode, type Lobby } from "../game/room";
 import { PLAYERS } from "../world/biomes";
 import type { Setup } from "../rules/types";
 import { Pick } from "./screens";
-import { Icon, Sigil, css, useApp } from "./parts";
+import { Icon, Spirit, Wisp, css, useApp } from "./parts";
 import { settings } from "./settings";
 
 const NEWS = {
@@ -39,7 +39,7 @@ function Waiting({ l }: { l: Lobby }) {
   return <>
     <div class="code"><b>{room.code}</b><button id="copy-link" onClick={() => { navigator.clipboard.writeText(link).then(() => setCopied(true), () => setCopied(false)); }}>{copied ? "Link copied" : "Copy invite link"}</button></div>
     <ul class="folk">{l.people.map((p, i) => { const n = p.watch ? -1 : seat++; return <li key={i} style={n < 0 ? {} : { "--c": css(PLAYERS[n].light) }}>
-      {n < 0 ? <Icon name="spirits" size={16} /> : <Sigil player={n} size={16} />}<span>{p.name}{i === room.you ? " (you)" : ""}</span><small>{i === 0 ? "Host" : p.watch ? "Watching" : p.ready ? "Ready" : "Not ready"}</small></li>; })}</ul>
+      {n < 0 ? <Icon name="spirits" size={16} /> : <Wisp player={n} size={16} />}<span class="spirit">{p.name}{i === room.you ? " (you)" : ""}</span><small>{i === 0 ? "Host" : p.watch ? "Watching" : p.ready ? "Ready" : "Not ready"}</small></li>; })}</ul>
     {h ? <>
       <Pick id="room-rivals" label="Computer rivals" value={h.rivals} options={[0, 1, 2, 3, 4].filter((n) => n <= 5 - h.seated.length).map((n) => [n, String(n)])} onPick={(rivals) => h.set({ rivals })} />
       <Pick id="room-strength" label="They play" value={l.strength} options={[["calm", "Gently"], ["keen", "To win"]] as [Lobby["strength"], string][]} onPick={(strength) => h.set({ strength })} />
@@ -73,7 +73,7 @@ export function Absent() {
   if (!room.trouble && !stuck.length) return null;
   return <aside id="absent" data-ui aria-live="polite">
     {room.trouble && <p>{NEWS[room.trouble]}</p>}
-    {!room.trouble && stuck.map(({ seat, votes }) => { const p = l.people.find((x) => x.seat === seat); return p && <p key={seat}><Sigil player={seat} size={15} />{p.name} {p.here ? "is taking a while" : "is away, and may still return"}.{" "}
+    {!room.trouble && stuck.map(({ seat, votes }) => { const p = l.people.find((x) => x.seat === seat); return p && <p key={seat}><Spirit player={seat} name={p.name} /> {p.here ? "is taking a while" : "is away, and may still return"}.{" "}
       {mine >= 0 && <button id={`vote-${seat}`} disabled={room.voted.has(seat)} onClick={() => room.vote(seat)}>Let the computer play for them{l.need > 1 ? ` (${votes} of ${l.need})` : ""}</button>}</p>; })}
   </aside>;
 }

@@ -1,8 +1,8 @@
-/** Small shared pieces: icons, names with their sigils, and words that open the codex. */
+/** Small shared pieces: icons, spirits and their names, and words that open the codex. */
 import type { ComponentChildren } from "preact";
 import { createContext } from "preact";
 import { useContext, useEffect, useReducer } from "preact/hooks";
-import { CLOTH, NAMES, PLAYERS, type Biome, type IdolKind, type Sigil as SigilName } from "../world/biomes";
+import { CLOTH, NAMES, PLAYERS, type Biome, type IdolKind } from "../world/biomes";
 import type { Agenda } from "../rules/types";
 import type { App } from "./app";
 
@@ -14,15 +14,9 @@ export function useApp(): App {
 }
 export const css = (n: number) => `#${n.toString(16).padStart(6, "0")}`;
 
-const poly = (n: number, turn: number, k: (i: number) => number) => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return `${(12 + Math.cos(a) * 9 * k(i)).toFixed(2)},${(12 + Math.sin(a) * 9 * k(i)).toFixed(2)}`; }).join(" ");
-const SHAPE: Record<SigilName, string> = {
-  circle: "", star: poly(10, -Math.PI / 2, (i) => (i % 2 ? 0.46 : 1.12)), square: poly(4, Math.PI / 4, () => 1.08),
-  diamond: poly(4, 0, (i) => (i % 2 ? 1.15 : 0.72)), triangle: poly(3, -Math.PI / 2, () => 1.14),
-};
-export const Sigil = ({ player, size = 18 }: { player: number; size?: number }) => {
-  const p = PLAYERS[player];
-  return <svg class="sigil" width={size} height={size} viewBox="0 0 24 24" fill={css(p.light)} aria-hidden="true">{p.sigil === "circle" ? <circle cx="12" cy="12" r="7.8" /> : <polygon points={SHAPE[p.sigil]} />}</svg>;
-};
+/** A spirit, drawn in its own light. */
+export const Wisp = ({ player, size = 18 }: { player: number; size?: number }) => <svg class="wisp" width={size} height={size} viewBox="0 0 24 24" fill={css(PLAYERS[player].light)} fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5C7 1.5 5 6 5 11C5 15.5 4.2 18.8 2.8 22C5.6 21.8 7.2 20.8 8.5 19.3C9.5 20.9 10.6 22 12 23C13.4 22 14.5 20.9 15.5 19.3C16.8 20.8 18.4 21.8 21.2 22C19.8 18.8 19 15.5 19 11C19 6 17 1.5 12 1.5ZM9.3 7.4a1.5 2.4 0 1 0 .01 0ZM14.7 7.4a1.5 2.4 0 1 0 .01 0Z" /></svg>;
+export const Spirit = ({ player, name, size = 15 }: { player: number; name: string; size?: number }) => <><Wisp player={player} size={size} /><span class="spirit">{name}</span></>;
 const PATH: Record<Agenda, string> = {
   trade: "M8 22H54M42 10L54 22L42 34M56 44H10M22 32L10 44L22 56",
   steal: "M12 52L44 20M36 8H56V28M10 34L28 54M46 48a1 1 0 1 0 .1 0",
@@ -31,13 +25,13 @@ const PATH: Record<Agenda, string> = {
 };
 export const AgendaIcon = ({ a, size = 20 }: { a: Agenda; size?: number }) => <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={PATH[a]} /></svg>;
 const IDOL_PATH: Record<IdolKind, string> = {
-  battle: "M6 5L18 19M18 5L6 19M5 15L9 19M19 15L15 19", affluence: "M5 8a7 3 0 1 0 14 0a7 3 0 1 0-14 0M5 8v4a7 3 0 0 0 14 0V8M5 12v4a7 3 0 0 0 14 0v-4", sprawl: "M12 21V9M12 13C8 13 6 10 6 6C10 6 12 9 12 13M12 10C12 6 14 4 18 4C18 8 16 10 12 10",
+  battle: "M8 9H16V21H8ZM8 10C4 10 3 7 4 3M16 10C20 10 21 7 20 3M10.6 13h.1M13.4 13h.1M10 17.5H14", affluence: "M8 10V4L10.5 6H13.5L16 4V10M8 10C5 12 5 21 8 21H16C19 21 19 12 16 10ZM10.5 8.2h.1M13.5 8.2h.1M12 13.2a2.4 2.4 0 1 0 .1 0", sprawl: "M9.5 8H14.5V21H9.5ZM9.5 11C6 11 3 9 2 6M9.5 15C6.5 15 4 13.5 3 11M14.5 11C18 11 21 9 22 6M14.5 15C17.5 15 20 13.5 21 11M12 8V5M12 5C12 3 10.5 2 9 2M12 5C12 3 13.5 2 15 2",
 };
 export const IdolIcon = ({ kind, size = 20 }: { kind: IdolKind; size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={IDOL_PATH[kind]} /></svg>;
 
 const ICON = {
   menu: "M4 7H20M4 12H20M4 17H20", codex: "M5 4H16A3 3 0 0 1 19 7V20H8A3 3 0 0 1 5 17ZM9 8H15M9 12H15", home: "M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15", spirits: "M12 3C7 3 6 8 6 12C6 17 5 19 4 21L8 19L12 21L16 19L20 21C19 19 18 17 18 12C18 8 17 3 12 3M10 10h.1M14 10h.1",
-  close: "M6 6L18 18M18 6L6 18", left: "M14 6L8 12L14 18", right: "M10 6L16 12L10 18", gold: "M12 4a8 8 0 1 0 .1 0M12 9a3 3 0 1 0 .1 0", power: "M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z", war: "M6 5L18 19M18 5L6 19M4 14L9 19M20 14L15 19", skip: "M5 5L13 12L5 19ZM17 5V19", replay: "M6 12a6 6 0 1 0 2-4.5M8 3V8H13", check: "M5 13L10 18L19 7",
+  close: "M6 6L18 18M18 6L6 18", gold: "M12 4a8 8 0 1 0 .1 0M12 9a3 3 0 1 0 .1 0", power: "M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z", war: "M6 5L18 19M18 5L6 19M4 14L9 19M20 14L15 19", skip: "M5 5L13 12L5 19ZM17 5V19", replay: "M6 12a6 6 0 1 0 2-4.5M8 3V8H13", check: "M5 13L10 18L19 7",
 } as const;
 export const Icon = ({ name, size = 20 }: { name: keyof typeof ICON; size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[name]} /></svg>;
 

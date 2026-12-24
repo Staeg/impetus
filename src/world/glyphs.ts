@@ -1,27 +1,10 @@
-/** Every glowing sign in the world (sigils, choices, war marks) drawn in one call. */
+/** Every glowing sign in the world (faces, choices, war marks) drawn in one call. */
 import * as THREE from "three";
-import { SIGILS, type Sigil } from "./biomes";
 
 export type AgendaSign = "trade" | "steal" | "expand" | "change";
-export type Glyph = Sigil | "war" | "choice" | "mote" | "halo" | "fill" | "bar" | "coin" | AgendaSign;
-const CELLS: Glyph[] = [...SIGILS, "war", "choice", "mote", "halo", "trade", "steal", "expand", "change", "fill", "bar", "coin"];
+export type Glyph = "face" | "war" | "choice" | "mote" | "halo" | "fill" | "bar" | "coin" | AgendaSign;
+const CELLS: Glyph[] = ["face", "war", "choice", "mote", "halo", "trade", "steal", "expand", "change", "fill", "bar", "coin"];
 const COLS = 4, ROWS = 4, SIZE = 128, SHARP = 2;
-
-export function sigilPath(c: CanvasRenderingContext2D, kind: Sigil, x: number, y: number, r: number) {
-  c.beginPath();
-  if (kind === "circle") c.arc(x, y, r * 0.86, 0, 7);
-  const poly = (n: number, turn: number, k = (_: number) => 1) => {
-    for (let i = 0; i < n; i++) {
-      const a = turn + (i / n) * Math.PI * 2, l = r * k(i);
-      c[i ? "lineTo" : "moveTo"](x + Math.cos(a) * l, y + Math.sin(a) * l);
-    }
-    c.closePath();
-  };
-  if (kind === "star") poly(10, -Math.PI / 2, (i) => (i % 2 ? 0.46 : 1.12));
-  if (kind === "square") poly(4, Math.PI / 4, () => 1.08);
-  if (kind === "diamond") poly(4, 0, (i) => (i % 2 ? 1.15 : 0.72));
-  if (kind === "triangle") poly(3, -Math.PI / 2, () => 1.14);
-}
 
 /** Agenda signs, drawn in a 64 by 64 box. The interface uses the same drawing. */
 export function agendaPath(c: CanvasRenderingContext2D, g: AgendaSign) {
@@ -77,7 +60,16 @@ function atlas() {
     } else if (g === "bar") { back(62, 1); c.lineWidth = 8; c.beginPath(); c.arc(x, y, 30, 0, 7); c.moveTo(x - 21, y - 21); c.lineTo(x + 21, y + 21); c.stroke(); }
     else if (g === "coin") { back(56, 1); c.lineWidth = 8; c.beginPath(); c.arc(x, y, 26, 0, 7); c.stroke(); c.beginPath(); c.arc(x, y, 9, 0, 7); c.fill(); }
     else if (g === "trade" || g === "steal" || g === "expand" || g === "change") { back(62, 1); c.strokeStyle = c.fillStyle = "#f00"; c.save(); c.translate(x - 32, y - 32); agendaPath(c, g); c.restore(); }
-    else { back(62, 1); c.fillStyle = "#f00"; sigilPath(c, g, x, y, 34); c.fill(); }
+    else {
+      // A spirit's face: light under the hood, and two dark eyes.
+      back(60, 0.55);
+      c.save(); c.translate(x, y); c.scale(0.8, 1);
+      const f = c.createRadialGradient(0, 0, 18, 0, 0, 42);
+      f.addColorStop(0, "#f00"); f.addColorStop(1, "rgba(255,0,0,0)"); c.fillStyle = f; c.fillRect(-60, -60, 120, 120);
+      c.globalCompositeOperation = "source-over"; c.fillStyle = "#0f0";
+      for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 13, -2, 6.5, 11, s * 0.16, 0, 7); c.fill(); }
+      c.restore();
+    }
     c.restore();
   });
   const t = new THREE.CanvasTexture(cv);

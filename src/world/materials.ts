@@ -35,14 +35,17 @@ uniform float uTime;
 uniform float uGrow;
 uniform vec3 uBows[12];
 varying vec3 vWorld;
-varying float vRise;
 `;
 const landVertex = /* glsl */ `
 #include <begin_vertex>
-vRise = transformed.y - aux.x;
-transformed.y = mix(aux.x, transformed.y, uGrow);
 #ifndef USE_INSTANCING
 {
+  // A shard climbs as bare, low land in its own colours. Its hills, and what lives on them, grow once it has settled.
+  float relief = mix(0.35, 1.0, uGrow);
+  if (aux.x == 0.0) transformed.y *= transformed.y > 0.0 ? relief : 1.0;
+  else if (uGrow < 0.001) transformed = vec3(0.0, -60.0, 0.0);
+  else transformed.y = max(aux.x, 0.0) * relief + min(aux.x, 0.0) + (transformed.y - aux.x) * uGrow;
+
   // Tall land bows down around a battle so it can be seen.
   float bow = 0.0;
   for (int i = 0; i < 12; i++) bow = max(bow, uBows[i].z * (1.0 - smoothstep(0.95, 1.4, distance(transformed.xz, uBows[i].xy + vec2(0.0, 0.25)))));
@@ -74,27 +77,36 @@ export function landShadow(grow = { value: 1 }): THREE.MeshDepthMaterial {
   return m;
 }
 
-/** Ground, rock and everything built from the mesher. uGrow 0..1 raises relief and paints on the biome. */
+/** Ground, rock and everything built from the mesher. uGrow 0..1 raises the hills and everything standing on them. */
 export function landMaterial(grow = { value: 1 }): THREE.MeshLambertMaterial {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uTime: shared.uTime, uMist: shared.uMist, uMistTop: shared.uMistTop, uNoise: shared.uNoise, uBows: shared.uBows, uMute: shared.uMute, uGrow: grow });
+    Object.assign(s.uniforms, { uTime: shared.uTime, uMist: shared.uMist, uMistTop: shared.uMistTop, uBows: shared.uBows, uMute: shared.uMute, uGrow: grow });
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + landVertexHead).replace("#include <begin_vertex>", landVertex);
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform vec3 uMist; uniform float uMistTop, uMute; uniform float uGrow; uniform sampler2D uNoise; varying vec3 vWorld; varying float vRise;")
-      .replace("#include <color_fragment>", /* glsl */ `#include <color_fragment>
-        if (uGrow < 1.0) {
-          float edge = texture2D(uNoise, vWorld.xz * 0.35).r * 0.6 + 0.2;
-          float on = smoothstep(edge - 0.12, edge + 0.12, uGrow * 1.1);
-          diffuseColor.rgb = mix(vec3(0.09, 0.08, 0.13) * (0.6 + 0.8 * texture2D(uNoise, vWorld.xz * 1.7).g), diffuseColor.rgb, on);
-        }`)
+      .replace("#include <common>", "#include <common>\nuniform vec3 uMist; uniform float uMistTop, uMute; uniform float uGrow; varying vec3 vWorld;")
       .replace("#include <opaque_fragment>", /* glsl */ `
-        float sink = smoothstep(uMistTop, uMistTop - 1.9, vWorld.y);
+        float sink = smoothstep(uMistTop, uMistTop - 1.9 - 2.8 * (1.0 - uGrow), vWorld.y); // rising land shows its colours early
         outgoingLight = mix(outgoingLight, vec3(0.05, 0.05, 0.1) + dot(outgoingLight, vec3(0.3, 0.6, 0.1)) * vec3(0.2, 0.2, 0.26), uMute);
         outgoingLight = mix(outgoingLight, uMist, sink * 0.92);
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => "land";
+  return m;
+}
+
+/** Totems. aux.x says what a part is: 0 wood and stone, 1 painted in its spirit's colour, 2 lit by it. */
+export function totemMaterial(): THREE.MeshLambertMaterial {
+  const m = landMaterial(), land = m.onBeforeCompile;
+  m.onBeforeCompile = (s, r) => {
+    land.call(m, s, r);
+    s.vertexShader = s.vertexShader.replace("#include <common>", "attribute vec4 spirit; varying vec4 vSpirit; varying float vPart;\n#include <common>")
+      .replace("#include <begin_vertex>", "vSpirit = spirit; vPart = aux.x;\n#include <begin_vertex>");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "varying vec4 vSpirit; varying float vPart;\n#include <common>")
+      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat paint = min(vPart, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vSpirit.rgb, paint);")
+      .replace("0.26), uMute);", "0.26), uMute * (1.0 - paint));\noutgoingLight += vSpirit.rgb * (0.12 * paint + max(vPart - 1.0, 0.0) * vSpirit.a);");
+  };
+  m.customProgramCacheKey = () => "totem";
   return m;
 }
 
@@ -121,9 +133,9 @@ export function waterMaterial(grow = { value: 1 }): THREE.ShaderMaterial {
           float s = texture2D(uNoise, vec2((vW.x + vW.z) * 1.3, vW.y * 0.35 + uTime * 0.42)).a;
           c = mix(c, uLight * 1.05, smoothstep(0.45, 0.8, s) * 0.8);
           c = mix(c, uMist, vFall * 0.6);
-          alpha = (1.0 - smoothstep(0.35, 1.0, vFall)) * (0.65 + 0.35 * s);
+          alpha = (1.0 - smoothstep(0.35, 1.0, vFall)) * (0.65 + 0.35 * s) * smoothstep(0.2, 1.0, uGrow);
         }
-        gl_FragColor = vec4(c, alpha * smoothstep(0.6, 1.0, uGrow));
+        gl_FragColor = vec4(c, alpha);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

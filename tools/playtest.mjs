@@ -118,7 +118,7 @@ async function choose(page) {
     if (now.open !== now.at) { await press(page, `step-${now.open}`); continue; }
     if (now.choices.length) await settle(page);
     if (now.choices.length && (now.part !== "guide" || rnd() < 0.5)) {
-      if (!page.viewportSize || rnd() < 0.15) { await press(page, any(["place-prev", "place-next"]), 30).catch(() => {}); continue; }
+      if (!page.viewportSize || rnd() < 0.15) { await page.keyboard.press(any(["ArrowLeft", "ArrowRight"])); await page.waitForTimeout(30); continue; }
       const c = any(now.choices), p = await page.evaluate((at) => { const v = impetus.stage.camera.position.clone().set(at[0], 0, at[1]).project(impetus.stage.camera); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }, c.at);
       await page.mouse.move(...p); await page.mouse.click(...p); await page.waitForTimeout(40);
       if (now.part === "guide") used.add("world:people"); else used.add("world:place");
@@ -292,7 +292,7 @@ if (want("layout")) {
   for (const id of await p.$$eval("#setup [id]", (l) => l.map((e) => e.id).filter((i) => !["begin", "setup-back"].includes(i)))) await press(p, id);
   await press(p, "setup-back"); await press(p, "play"); await p.click("#eras-1"); await press(p, "begin", 100);
   // Leaving, coming back, skipping.
-  await settle(p); await press(p, "step-2"); await press(p, "place-next"); await press(p, "place-prev"); await choose(p); await settle(p);
+  await settle(p); await press(p, "step-2"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowLeft"); await choose(p); await settle(p);
   const was = await p.evaluate(() => JSON.stringify([impetus.app.shown.turn, impetus.app.shown.owner, impetus.app.steps.length]));
   await p.reload(); await p.waitForSelector(".ready"); await auditSizes(p, "menu-continue", SIZES.slice(0, 2));
   await press(p, "continue", 200); await settle(p);

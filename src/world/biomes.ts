@@ -27,17 +27,15 @@ export const NAMES: Record<Biome, string> = {
   mountain: "Mountain", mesa: "Mesa", sand: "Sand", plains: "Plains", river: "River", jungle: "Jungle",
 };
 
-export const SIGILS = ["circle", "star", "square", "diamond", "triangle"] as const;
-export type Sigil = (typeof SIGILS)[number];
-export interface Player { sigil: Sigil; light: number }
+export interface Player { light: number }
 
 /** Player lights: no white (your choices) and no red (war). */
 export const PLAYERS: readonly Player[] = [
-  { sigil: "circle", light: 0x4dffd2 },
-  { sigil: "star", light: 0xffa62b },
-  { sigil: "square", light: 0xff5fd0 },
-  { sigil: "diamond", light: 0xc4ff3d },
-  { sigil: "triangle", light: 0x8a7dff },
+  { light: 0x4dffd2 },
+  { light: 0xffa62b },
+  { light: 0xff5fd0 },
+  { light: 0xc4ff3d },
+  { light: 0x8a7dff },
 ];
 export const WAR_LIGHT = 0xff2a12;
 /** Signs of the interface and of the peoples themselves: neither a player, nor a choice, nor war. */

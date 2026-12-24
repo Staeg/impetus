@@ -6,7 +6,7 @@ import type { Setup } from "../rules/types";
 import { IDOL } from "../game/names";
 import type { IdolKind } from "../world/biomes";
 import { recall, settings, type Settings } from "./settings";
-import { Close, Sigil, Term, useApp } from "./parts";
+import { Close, Spirit, Term, useApp } from "./parts";
 
 export const Pick = <T,>({ id, label, value, options, onPick }: { id: string; label: string; value: T; options: [T, string][]; onPick: (v: T) => void }) =>
   <fieldset><legend>{label}</legend><div class="pick">{options.map(([v, text], i) => <button key={text} id={`${id}-${i}`} aria-pressed={v === value} onClick={() => onPick(v)}>{text}</button>)}</div></fieldset>;
@@ -102,7 +102,7 @@ export function Results() {
     <h2>{mine ? (s.winners.length > 1 ? "You share the win" : "You win") : `${s.winners.map((w) => s.players[w].name).join(" and ")} win${s.winners.length > 1 ? "" : "s"}`}</h2>
     <p class="hint">{s.turn} turns. Where the points came from:</p>
     <div class="scroll"><table><thead><tr><th>Spirit</th>{kinds.map((k) => <th key={k}>{IDOL[k].name}</th>)}<th>Other</th><th>VP</th></tr></thead>
-      <tbody>{order.map((p) => <tr key={p.id} class={s.winners!.includes(p.id) ? "won" : ""}><th><Sigil player={p.id} size={16} />{p.name}</th>{kinds.map((k) => <td key={k}>{Math.round(sums[p.id][k])}</td>)}<td>{Math.round(sums[p.id].other)}</td><td><b>{p.vp}</b></td></tr>)}</tbody></table></div>
+      <tbody>{order.map((p) => <tr key={p.id} class={s.winners!.includes(p.id) ? "won" : ""}><th><Spirit player={p.id} name={p.name} size={16} /></th>{kinds.map((k) => <td key={k}>{Math.round(sums[p.id][k])}</td>)}<td>{Math.round(sums[p.id].other)}</td><td><b>{p.vp}</b></td></tr>)}</tbody></table></div>
     <div class="row"><button id="results-menu" onClick={() => void app.leave()}>Main menu</button><button id="results-world" onClick={() => app.show(null)}>Look at the world</button>
       {app.table?.mode === "solo" && <button id="results-again" class="main" onClick={() => app.play(app.fresh())}>Play again</button>}
       {app.hosting && <button id="results-room" class="main" onClick={() => app.rematch()}>Back to the room</button>}</div>

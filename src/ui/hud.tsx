@@ -6,11 +6,11 @@ import { ADAPTS, SHAPES } from "../rules/cards";
 import { AGENDAS, STEPS, type PlayerState, type State } from "../rules/types";
 import { AGENDA, ERA, IDOL, STEP, people, signed } from "../game/names";
 import { tellBeat } from "../game/tell";
-import { AgendaIcon, Close, Crest, Icon, IdolIcon, Land, Sigil, Term, css, useApp } from "./parts";
+import { AgendaIcon, Close, Crest, Icon, IdolIcon, Land, Spirit, Term, Wisp, css, useApp } from "./parts";
 
 const Player = ({ p, s, me, waiting }: { p: PlayerState; s: State; me: boolean; waiting: boolean }) =>
   <li class={me ? "me" : ""} style={{ "--c": css(PLAYERS[p.id].light), "--k": `${Math.min(100, Math.max(0, (p.vp / s.goal) * 100))}%` }}>
-    <Sigil player={p.id} size={16} /><span class="who">{p.name}</span><b>{p.vp}</b>{waiting && <i title="Choosing" />}
+    <Wisp player={p.id} size={16} /><span class="who spirit">{p.name}</span><b>{p.vp}</b>{waiting && <i title="Choosing" />}
   </li>;
 
 export function Top() {
@@ -44,7 +44,7 @@ export function Crests() {
       <span class="name"><b>{NAMES[b]}</b><small>{f.race}</small></span>
       <span class="sum"><span><Icon name="gold" size={13} />{f.gold}</span><span><Icon name="power" size={13} />{power(s, b)}</span></span>
       <span class="marks">
-        <span class="slot" title="Guide">{f.guide !== null && <Sigil player={f.guide} size={16} />}</span>
+        <span class="slot" title={f.guide === null ? undefined : `Guided by ${s.players[f.guide].name}`}>{f.guide !== null && <Wisp player={f.guide} size={16} />}</span>
         <span class="slot act" title="Agenda this turn">{f.played && <AgendaIcon a={f.played} size={15} />}</span>
       </span>
     </button>;
@@ -59,19 +59,19 @@ export function Inspector() {
   return <aside id="inspector" data-ui aria-label="Details">
     <button id="close-inspector" class="icon close" aria-label="Close" onClick={() => app.select(null)}><Icon name="close" /></button>
     <h2>{b ? <><Crest b={b} />{people(s, b)}</> : "The void"}</h2>
-    {here.length > 0 && <section><h3>Idols here</h3>{here.map((i) => <p key={i.owner}><IdolIcon kind={i.kind} size={16} />{IDOL[i.kind].name}, placed by <Sigil player={i.owner} size={14} />{s.players[i.owner].name}</p>)}</section>}
+    {here.length > 0 && <section><h3>Idols here</h3>{here.map((i) => <p key={i.owner}><IdolIcon kind={i.kind} size={16} />{IDOL[i.kind].name}, placed by <Spirit player={i.owner} name={s.players[i.owner].name} /></p>)}</section>}
     {f && b && <>
       <dl>
         <dt>Gold</dt><dd>{f.gold}{f.gained.gold > 0 && <em>{signed(f.gained.gold)} this turn</em>}</dd>
         <dt><Term to="Power" /></dt><dd>{power(s, b)}{f.gained.lands > 0 && <em>{signed(f.gained.lands)} this turn</em>}</dd>
-        <dt>Guide</dt><dd>{f.guide === null ? "Nobody" : <><Sigil player={f.guide} size={14} />{s.players[f.guide].name}, {f.step ? STEP[f.step] : <>{s.players[f.guide].influence} influence</>}</>}</dd>
-        <dt><Term to="Worship">Worships</Term></dt><dd>{f.worship === null ? "Nobody" : <><Sigil player={f.worship} size={14} />{s.players[f.worship].name}</>}</dd>
+        <dt>Guide</dt><dd>{f.guide === null ? "Nobody" : <><Spirit player={f.guide} name={s.players[f.guide].name} /><span>· {f.step ? STEP[f.step] : `${s.players[f.guide].influence} influence`}</span></>}</dd>
+        <dt><Term to="Worship">Worships</Term></dt><dd>{f.worship === null ? "Nobody" : <Spirit player={f.worship} name={s.players[f.worship].name} />}</dd>
       </dl>
       {app.steps.some((x) => x.part.id === "guide") && f.guide === null && f.worship !== app.me && <p class="hint">{wouldWorship(s, app.me, b) ? "They will worship you if you guide them." : `Guide them with ${holds(s, f.worship!, b) - holds(s, app.me, b)} more of your idols on their land, and they will worship you.`}</p>}
       {f.step && <ol class="cycle">{STEPS.map((x) => <li key={x} aria-current={x === f.step ? "step" : undefined}>{STEP[x]}</li>)}</ol>}
       <section><h3><Term to="Agenda">Agenda pool</Term></h3><p class="pool">{AGENDAS.map((a) => <span key={a} class={f.pool.includes(a) ? "" : "none"}><AgendaIcon a={a} size={16} />{f.pool.filter((p) => p === a).length}{a !== "change" && f.mods[a] > 0 && <em>{signed(f.mods[a])}</em>}<small>{AGENDA[a].name}</small></span>)}</p>{f.restrained && <p>Restrained: no {AGENDA[f.restrained].name}</p>}</section>
       <section><h3><Term to="Regard" /></h3><ul class="regard">{BIOMES.filter((o) => o !== b).map((o) => <li key={o} class={f.regard[o] > 0 ? "good" : f.regard[o] < 0 ? "bad" : ""}><Crest b={o} size={18} />{NAMES[o]}<b>{signed(f.regard[o])}</b>{s.wars.some((w) => (w.a === b && w.b === o) || (w.b === b && w.a === o)) && <span class="atwar">War</span>}</li>)}</ul></section>
-      {idolsIn(s, b).length > 0 && <section><h3><Term to="Idols">Idols on its land</Term></h3><p class="tally">{s.players.map((p) => { const n = idolsIn(s, b).filter((i) => i.owner === p.id); return n.length ? <span key={p.id}><Sigil player={p.id} size={14} />{n.map((i, k) => <IdolIcon key={k} kind={i.kind} size={15} />)}</span> : null; })}</p></section>}
+      {idolsIn(s, b).length > 0 && <section><h3><Term to="Idols">Idols on its land</Term></h3><p class="tally">{s.players.map((p) => { const n = idolsIn(s, b).filter((i) => i.owner === p.id); return n.length ? <span key={p.id}><Wisp player={p.id} size={14} />{n.map((i, k) => <IdolIcon key={k} kind={i.kind} size={15} />)}</span> : null; })}</p></section>}
       {f.shapes.length > 0 && <section><h3><Term to="Shape cards">Shaped by</Term></h3>{f.shapes.map((c) => <p key={c}><b>{c}.</b> {SHAPES[c][0]}</p>)}</section>}
     </>}
   </aside>;
@@ -87,7 +87,7 @@ export function Chronicle() {
       <Close id="close-chronicle" /><h2>Chronicle</h2>
       <div class="scroll">{[...turns].reverse().map(([t, beats]) => <section key={t}><h3>{t === 1 ? "Genesis" : `Turn ${t}`}</h3>
         {beats.map((b) => { const lines = tellBeat(b, app.me); return lines.length ? <div class="beat" key={b.n}>
-          <ul>{lines.map((l, i) => <li key={i} class={l.big ? "big" : ""} onMouseEnter={() => app.mark(l.hexes, l.factions)} onMouseLeave={() => app.unmark()}>{l.players[0] !== undefined && <Sigil player={l.players[0]} size={13} />}{l.text}</li>)}</ul>
+          <ul>{lines.map((l, i) => <li key={i} class={l.big ? "big" : ""} onMouseEnter={() => app.mark(l.hexes, l.factions)} onMouseLeave={() => app.unmark()}>{l.players[0] !== undefined && <Wisp player={l.players[0]} size={13} />}{l.text}</li>)}</ul>
           <button id={`replay-${b.n}`} class="icon" aria-label={`Replay: ${lines[0].text}`} title="Replay" disabled={app.playing} onClick={() => void app.replay(b)}><Icon name="replay" size={17} /></button>
         </div> : null; })}</section>)}</div>
     </section>;
