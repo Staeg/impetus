@@ -20,6 +20,8 @@ import { War } from "./war";
 const white = new THREE.Color(1, 1, 1);
 const gilt = new THREE.Color(GILT);
 const kinds: IdolKind[] = ["battle", "affluence", "sprawl"];
+/** Outlines cover the land instead of adding to it, so they stay too dim for bloom to spill light into the hex. */
+const LINE = { flat: true, back: 0.02 };
 const BRIDGES = 90, TOTEMS = 80;
 
 /** Something the player can point at: a whole land, a place, or a stretch of border. */
@@ -356,19 +358,17 @@ export class World extends THREE.Group {
 
   private drawChoices(t: number) {
     const g = this.glyphs;
-    for (const h of this.marks) { const [x, z] = centre(...h); g.put("choice", x, 0.02, z, 2, gilt, 1.1, { flat: true }); }
+    for (const h of this.marks) { const [x, z] = centre(...h); g.put("choice", x, 0.02, z, 2, gilt, 1.1, LINE); }
     for (const b of this.shut) { const p = this.above(b, 0.75); g.put("bar", p.x, p.y, p.z, 0.42, gilt, 0.55, { back: 0.9, lift: 0.5 }); }
     const many = this.choices.length > 20 ? 0.5 : 1;
     for (const c of this.choices) {
       const on = this.hover === c.id, set = this.picked === c.id, rest = this.picked !== null && !on && !set;
       const p = 0.75 + 0.25 * Math.sin(t * 2.6 + c.at[0] + c.at[1]);
-      if (c.edge) { g.put("mote", c.at[0], 0.12, c.at[1], on || set ? 0.8 : 0.55, white, set ? 3 : on ? 2.4 : 1.6 * p, { lift: 0.5 }); if (on || set) for (const h of c.hexes) { const [x, z] = centre(...h); g.put("choice", x, 0, z, 2, white, 1, { flat: true }); } continue; }
+      if (c.edge) { g.put("mote", c.at[0], 0.12, c.at[1], on || set ? 0.8 : 0.55, white, set ? 3 : on ? 2.4 : 1.6 * p, { lift: 0.5 }); if (on || set) for (const h of c.hexes) { const [x, z] = centre(...h); g.put("chosen", x, 0, z, 2, white, 1, LINE); } continue; }
       for (const h of c.hexes) {
         const [x, z] = centre(...h);
-        g.put("choice", x, 0, z, on || set ? 2.08 : 1.95, white, set ? 2.2 : on ? 1.8 : (rest ? 0.3 : 0.75) * many * p, { flat: true });
+        g.put(on || set ? "chosen" : "choice", x, 0, z, on || set ? 2.08 : 1.95, white, set ? 1.15 : on ? 0.9 : (rest ? 0.3 : 0.75) * many * p, LINE);
       }
-      const [x, z] = c.at;
-      g.put("mote", x, 0.12 + 0.04 * Math.sin(t * 1.8 + x * 3), z, on || set ? 0.55 : 0.34, white, set ? 2.8 : on ? 2.2 : (rest ? 0.5 : 1.4) * p, { lift: c.hexes.length > 1 ? 0.6 : 0 });
     }
   }
 
@@ -427,12 +427,12 @@ export class World extends THREE.Group {
       const ground = this.fieldOf(b), since = this.event - faith!.at;
       for (const h of this.lands[b]) {
         const [cx, cz] = centre(...h), settled = this.event - (this.settledAt.get(key(...h)) ?? -1e9);
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 2; i++) {
           const v = hash(i, h[0] * 7 + h[1], 21), w = hash(i, h[0] - h[1] * 11, 22), phase = v * 40;
-          // One keeps to the clear spot, where nothing hides it, one to a near corner; the others roam the far side.
-          const a = Math.PI * (1.08 + 0.42 * (i - 1) + 0.38 * v), l = 0.34 + 0.28 * w;
-          const x = cx + (i % 3 ? Math.cos(a) * l : i ? (w < 0.5 ? -0.46 : 0.46) : PADS.wisp.x + (v - 0.5) * 0.16) + 0.07 * Math.sin(t * 0.37 + phase);
-          const z = cz + (i % 3 ? Math.sin(a) * l : i ? 0.5 + 0.1 * v : PADS.wisp.z + (w - 0.5) * 0.16) + 0.06 * Math.cos(t * 0.31 + phase);
+          // One keeps to the clear spot, where nothing hides it; the other roams the far side.
+          const a = Math.PI * (1.08 + 0.8 * v), l = 0.34 + 0.28 * w;
+          const x = cx + (i ? Math.cos(a) * l : PADS.wisp.x + (v - 0.5) * 0.16) + 0.07 * Math.sin(t * 0.37 + phase);
+          const z = cz + (i ? Math.sin(a) * l : PADS.wisp.z + (w - 0.5) * 0.16) + 0.06 * Math.cos(t * 0.31 + phase);
           const come = smooth(0, 0.9, since - v * 0.8) * smooth(0.6, 1.4, settled - v * 0.5);
           this.wisps.put(this.glyphs, x, ground(x, z) + (0.24 + 0.16 * w) * come + 0.035 * Math.sin(t * 0.9 + phase), z, (0.2 + 0.07 * v) * come * (1 + 0.6 * plain), this.lightOf[p], phase);
         }

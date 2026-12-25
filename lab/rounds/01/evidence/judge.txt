@@ -1,0 +1,79 @@
+179 reasoned decisions, 31 of them experiments
+
+FIRST CHOICES against the alternative, by lead and victory together: better 57/148 (39%), worse 24/148 (16%), now against later 2/148 (1%), the rest cannot be told
+  by lead after six turns: better 59/148 (40%), worse 23/148 (16%)
+  by victory: better 16/148 (11%), worse 7/148 (5%)
+EXPERIMENTS against the alternative, by lead and victory together: better 2/31 (6%), worse 17/31 (55%), now against later 0/31 (0%), the rest cannot be told
+  by lead after six turns: better 1/31 (3%), worse 16/31 (52%)
+  by victory: better 1/31 (3%), worse 5/31 (16%)
+LEAD AGAINST VICTORY: within one decision's replays, the lead six turns on goes with winning at r = 0.33; between decisions, the gap in lead goes with the gap in win chance at r = 0.77
+  Dawn: 0.28 and 0.79 (77)
+  Dusk: 0.38 and 0.76 (102)
+GAP size: expected 7.1, measured 10.1
+BETS held 231/378 (61%), expected 65%; Brier 0.203 (0.25 is a coin)
+  vp: held 119/184 (65%), expected 66%
+  lands: held 17/46 (37%), expected 63%
+  worship: held 27/46 (59%), expected 69%
+  gold: held 19/28 (68%), expected 61%
+  wars: held 43/60 (72%), expected 67%
+  lead: held 6/14 (43%), expected 55%
+
+BY KIND: expected gap, measured gap, spread between the best and worst option tried, and measured difference in win chance
+  vagrant (35): 9.9, 17.0, 31.5, 6.3 pts
+  agenda (24): 7.1, 9.3, 17.7, 3.1 pts
+  change (3): 2.3, 5.6, 6.4, 3.5 pts
+  winner (13): 10.3, 21.3, 21.3, 6.4 pts
+  eject (18): 4.1, 3.4, 9.3, 3.0 pts
+  spoils (18): 6.5, 12.8, 18.1, 4.8 pts
+  restrain (12): 4.3, 2.1, 3.0, 1.1 pts
+  shape (13): 2.2, 3.9, 5.5, 1.1 pts
+  support (30): 6.6, 6.7, 6.7, 3.7 pts
+  adapt (11): 13.4, 10.8, 20.9, 3.8 pts
+  expand (1): 1.0, 0.0, 3.1, 0.0 pts
+  respawn (1): 4.0, 18.0, 21.3, 9.8 pts
+
+FICTION against worth (pick's lead over the other options tried)
+  -2: worth -7.1 ±2.3 (18)
+  -1: worth +0.2 ±1.8 (31)
+  0: worth +3.8 ±4.2 (21)
+  1: worth +3.7 ±1.6 (59)
+  2: worth +12.0 ±4.1 (50)
+
+FURTHEST FROM EXPECTED
+  b.0 t12 #103 winner: plains over sand. Expected +25.0, measured +112.3 ±6.1 VP and +35.0 ±4.1 points of win chance. This is the war that gives me the right to take Sand's double-idol land, and with it the worship of Plains.
+  b.0 t12 #107 spoils: expand -2,0 over expand -2,2. Expected +18.0, measured +77.5 ±3.7 VP and +27.9 ±4.6 points of win chance. My Affluence idol comes home with Birch's Battle idol. I tie Cedar on Plains at one idol each and, being the guide, take the worship before scoring.
+  b.0 t5 #34 vagrant: plains+affluence+-2,0 over plains+sprawl+-2,0. Expected +5.0, measured +63.6 ±4.3 VP and +27.1 ±4.1 points of win chance. Plains has +2 Trade, so each fellow trader is worth 3 gold, 6 VP; a trade should pay about 10. Sprawl pays 5 at once and 5 per free Expand, but is capped at one land a turn.
+  b.0 t12 #105 spoils: steal over expand 1,0. Expected +9.0, measured -46.9 ±3.6 VP and -7.7 ±4.0 points of win chance. Three more gold on two Affluence idols is 12 VP now. Mesa's hub land would add a neighbour and power but scores nothing.
+  b.1 t14 #122 vagrant: plains over jungle. Expected +25.0, measured -22.0 ±2.4 VP and -1.0 ±2.6 points of win chance. Plains is the engine that gave Ash 42 VP last turn, Ash is forbidden to reach for it, and my single idol there ties theirs, so guiding it steals the worship. Only Cedar can collide with me.
+  b.1 t7 #52 vagrant: plains over mountain. Expected +7.0, measured -31.7 ±3.5 VP and -12.1 ±3.3 points of win chance. Plains already carries my Battle idol, is at war with half the world and worships nobody. Even a tie with Ash denies them the same prize, while Mountain is locked to Cedar's worship and gives me nothing.
+  a.0 t7 #58 vagrant: mesa over jungle. Expected +25.0, measured -12.6 ±3.7 VP and -0.8 ±2.8 points of win chance. My land affinity guarantees Mesa, and my one idol there ties Birch's, so its worship returns to me the moment I arrive. Then each gold is worth 3 VP to me and 1 to Birch, on a people whose pool is three trades and an expand.
+  b.1 t17 #151 adapt EXPERIMENT: Avatar of Battle over Changer of Ways. Expected -5.0, measured -38.3 ±3.2 VP and -22.7 ±3.9 points of win chance. It sounds like the grandest card, but my best holding is Affluence and Sprawl among the Fae, which it halves, while my only Battle idol stands on Plains, worshipping Ash. A humble pool swap would cost me nothing.
+  a.1 t2 #7 agenda: expand -2,0 over expand 0,0. Expected +7.0, measured -26.2 ±3.6 VP and -1.0 ±3.1 points of win chance. The land is free and carries my idol, so it pays 5 now and switches on the engine. Nobody else touches it, so the centre can be fought over by others.
+  b.1 t23 #214 vagrant: plains over river. Expected +45.0, measured +78.0 ±2.3 VP and +43.5 ±3.2 points of win chance. Neither rival can contest Plains now, and my Battle idol ties Cedar's one idol there, so I take the worship. With both halves, Avatar and Devotion, every Plains win pays 30 and three wars are already declared: three wins would end the game.
+  b.1 t12 #104 winner: sand over river. Expected +12.0, measured -20.1 ±4.7 VP and -11.0 ±4.3 points of win chance. I guide the River but the Fae worship me, so betraying my own Goblins pays 5 VP for Battle plus spoils that usually bring gold on two Affluence idols. A River win would pay Ash.
+  a.1 t8 #69 shape: Glory in War over Unilateral Agreement. Expected +3.0, measured +35.0 ±2.8 VP and +6.5 ±2.7 points of win chance. Plains is the biggest people, never attacks, but hostile neighbours keep attacking it, and three quarters of its spoils draws are free Expands that pay Sprawl. Two draws per win is nearly two chances of land.
+  a.1 t5 #31 vagrant: mesa+affluence+-3,2 over sand+sprawl+2,-2. Expected +8.0, measured +38.6 ±5.0 VP and +6.3 ±3.0 points of win chance. Ash cannot return to Mesa because it worships them. If Mesa takes my idol for free this turn I tie Ash's one idol and inherit both, so each gold in a pool with two Trades and two Trade gifts pays me 4 VP.
+  a.1 t7 #59 vagrant: plains over jungle. Expected +9.0, measured -21.6 ±2.9 VP and -2.9 ±2.6 points of win chance. My Sprawl idol there ties Ash's, so guiding Plains wins their worship back at once, and my affinity makes it certain. Then Mesa and Plains both pay me while Dune is locked out of its Jungle.
+
+PAID NOW, COST THE GAME, or the other way round
+  b.1 t13 #119 eject: expand+steal over steal+trade. Expected +3.0, measured +5.7 ±1.9 VP and -11.5 ±3.0 points of win chance. If the game goes on, a River of pure thieves robs four neighbours each turn and starts wars it is large enough to win, on Affluence and Battle ground that now worships me. Trade would be calmer but only reaches those trading the same turn.
+  a.0 t9 #79 adapt: Usurper over Plains Devotion. Expected +6.0, measured +11.4 ±2.0 VP and -8.3 ±2.2 points of win chance. Both peoples I trade with Birch, Mesa and Plains, carry one idol of each of us, so full pay from Birch's idols lifts each gain by about a third at no cost. Plains Devotion would halve Mesa, which is earning right now.
+
+MATTERED MOST TO WHO WON
+  b.1 t23 #214 vagrant: plains over river. Expected +45.0, measured +78.0 ±2.3 VP and +43.5 ±3.2 points of win chance. Neither rival can contest Plains now, and my Battle idol ties Cedar's one idol there, so I take the worship. With both halves, Avatar and Devotion, every Plains win pays 30 and three wars are already declared: three wins would end the game.
+  b.0 t12 #103 winner: plains over sand. Expected +25.0, measured +112.3 ±6.1 VP and +35.0 ±4.1 points of win chance. This is the war that gives me the right to take Sand's double-idol land, and with it the worship of Plains.
+  b.1 t23 #220 support EXPERIMENT: sand over plains. Expected -18.0, measured -21.0 ±1.6 VP and -32.5 ±3.0 points of win chance. A sentimental return to my first people, the Fae, in the very war that would pay me 30 VP. It should cost me about half that in chance, and feed Cedar's Sand Devotion.
+  b.0 t12 #107 spoils: expand -2,0 over expand -2,2. Expected +18.0, measured +77.5 ±3.7 VP and +27.9 ±4.6 points of win chance. My Affluence idol comes home with Birch's Battle idol. I tie Cedar on Plains at one idol each and, being the guide, take the worship before scoring.
+  b.0 t5 #34 vagrant: plains+affluence+-2,0 over plains+sprawl+-2,0. Expected +5.0, measured +63.6 ±4.3 VP and +27.1 ±4.1 points of win chance. Plains has +2 Trade, so each fellow trader is worth 3 gold, 6 VP; a trade should pay about 10. Sprawl pays 5 at once and 5 per free Expand, but is capped at one land a turn.
+  b.1 t23 #223 support: plains over jungle. Expected +22.0, measured +27.1 ±1.8 VP and +23.8 ±3.0 points of win chance. The Orcs are one land bigger but unguided, so my die should tip it; a win pays 30 VP and denies Cedar's Battle points.
+  b.1 t17 #151 adapt EXPERIMENT: Avatar of Battle over Changer of Ways. Expected -5.0, measured -38.3 ±3.2 VP and -22.7 ±3.9 points of win chance. It sounds like the grandest card, but my best holding is Affluence and Sprawl among the Fae, which it halves, while my only Battle idol stands on Plains, worshipping Ash. A humble pool swap would cost me nothing.
+  b.0 t13 #113 winner: plains over sand. Expected +15.0, measured +41.1 ±3.4 VP and +19.6 ±4.2 points of win chance. 5 VP on Battle plus a likely Steal worth 12, in what is probably the last scoring of the game. Birch will also cross 100, so every point counts.
+  b.1 t23 #222 support: plains over river. Expected +25.0, measured +28.2 ±1.5 VP and +18.5 ±2.4 points of win chance. My worshippers outnumber the Goblins seven to four and I add a die; a win pays 30 VP and denies Ash's tripled Battle.
+  a.0 t2 #1 vagrant: mesa+affluence+-2,2 over sand+affluence+2,-2. Expected +5.0, measured -20.0 ±5.8 VP and -18.3 ±3.9 points of win chance. Mesa trades for 3+ gold and my land affinity guarantees I get it. Trade now, expand onto the idol next turn, then every later trade is about 8 VP. The place touches only Mesa so nobody else takes the idol.
+
+WHERE THE AI'S OWN CHOICE BEAT THE AGENT'S BY MOST
+  +29.5 b.0 #1 vagrant: river+battle+0,-2; the AI would play river+affluence+1,-2
+  +27.9 a.0 #1 vagrant: mesa+affluence+-2,2; the AI would play mesa+affluence+0,0
+  +25.1 b.0 #205 vagrant: sand; the AI would play mesa
+  +11.6 a.1 #2 vagrant: plains+sprawl+-2,0; the AI would play plains+sprawl+0,0
+  +8.2 b.1 #141 shape: Amplified Steal; the AI would play Turn the Other Cheek

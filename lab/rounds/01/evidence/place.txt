@@ -1,0 +1,13 @@
+trial place, 4 seats, both, 247 games
+
+DAWN, 247 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 9.2 VP of lead (0.0 to 13.9) and 9.3 points of win chance
+  beside               4                              +21.9 ±8.1  win   +32.1 ±2.9 pts  (2)
+  beside               5                              +11.8 ±6.6  win   +18.5 ±4.5 pts  (20)
+  beside               6                               +6.6 ±2.6  win    +5.0 ±2.0 pts  (83)
+  beside               3                               +5.7 ±3.2  win    +7.4 ±2.1 pts  (53)
+  beside               2                               +1.7 ±1.2  win    +2.4 ±1.0 pts  (246)
+  beside               1                               +0.3 ±1.0  win    -1.7 ±0.9 pts  (247)
+  beside               0                               -6.8 ±1.1  win    -5.8 ±0.8 pts  (247)
+  shared               with others                     +2.7 ±1.7  win    +3.2 ±2.2 pts  (39)
+  shared               alone                           -0.1 ±0.1  win    -0.2 ±0.1 pts  (247)

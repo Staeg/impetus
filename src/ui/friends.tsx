@@ -9,12 +9,13 @@ import { settings } from "./settings";
 
 const NEWS = {
   searching: "Looking for the room…",
-  missing: "Nobody has answered yet. Check the code, and ask whether the host still has the game open. Still looking.",
-  blocked: "Found the room, but your two networks refuse a direct connection. Another network, such as a phone hotspot, usually helps.",
+  missing: "Still looking for the room. This can take a minute. Meanwhile, check the code, and that the host still has the game open.",
+  blocked: "Found the room, but could not connect to the host yet. Still trying, so keep this open. If either device asks to let the browser reach your local network, allow it. On an iPhone, iPad or Mac, look in Settings under Privacy & Security, Local Network. If nothing helps, try another network, such as a phone hotspot.",
   offline: "The meeting points on the internet cannot be reached. Check your connection.",
   away: "The host is away. This goes on by itself when they return.",
   version: "You and the host have different versions of Impetus. Both reload the page, then join again.",
 } as const;
+const HOST_BLOCKED = "Someone found your room, but could not connect yet. Still trying, so keep this open. If either device asks to let the browser reach your local network, allow it. On an iPhone, iPad or Mac, look in Settings under Privacy & Security, Local Network.";
 
 function Door() {
   const app = useApp(), [code, setCode] = useState(app.invite), ok = code.length === CODE_LENGTH;
@@ -60,7 +61,7 @@ export function Friends() {
   return <main id="friends" data-ui>
     <h2>Play with friends</h2>
     {app.note && <p class="note" role="alert">{app.note}</p>}
-    {room?.trouble && <p class="note" role="status">{NEWS[room.trouble]}</p>}
+    {room?.trouble && <p class="note" role="status">{room.host && room.trouble === "blocked" ? HOST_BLOCKED : NEWS[room.trouble]}</p>}
     {!room ? <Door /> : room.lobby && room.trouble !== "version" ? <Waiting l={room.lobby} /> : <><p class="code"><b>{room.code}</b></p><button id="room-leave" onClick={() => void app.leave()}>Stop</button></>}
   </main>;
 }

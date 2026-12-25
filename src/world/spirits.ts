@@ -45,7 +45,8 @@ const veilFragment = /* glsl */ `
   uniform float uTime, uShow; uniform sampler2D uNoise; varying float vT, vRim; varying vec2 vUv; varying vec3 vColour;
   void main() {
     float s = texture2D(uNoise, vec2(vUv.x * 2.0, vUv.y * 0.35 - uTime * 0.06)).b;
-    float k = (0.1 + pow(vRim, 2.0) * 0.95 + s * 0.35 + BODY) * (1.0 - smoothstep(0.35, 1.0, vT)) * uShow;
+    float rim = max(vRim, 0.0); // rounding can take it just below 0, where pow() is undefined and Metal answers NaN
+    float k = (0.1 + rim * rim * 0.95 + s * 0.35 + BODY) * (1.0 - smoothstep(0.35, 1.0, vT)) * uShow;
     gl_FragColor = vec4(vColour * k * 0.5, min(k * 0.45, 0.8));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

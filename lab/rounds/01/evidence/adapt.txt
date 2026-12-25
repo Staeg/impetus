@@ -1,0 +1,11 @@
+trial adapt, 4 seats, both, 176 games
+
+DUSK, 176 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 46.7 VP of lead (32.4 to 57.5) and 16.6 points of win chance
+  card                 Avatar of Affluence            +35.9 ±7.5  win   +14.7 ±3.1 pts  (32)
+  card                 Usurper                        +12.0 ±6.8  win    +8.1 ±2.9 pts  (31)
+  card                 Battle Blessing                 +4.6 ±7.5  win    +1.3 ±3.1 pts  (33)
+  card                 Changer of Ways                 +2.1 ±4.3  win    +0.1 ±2.1 pts  (39)
+  card                 Devotion                        +0.3 ±3.0  win    -1.6 ±1.2 pts  (161)
+  card                 Avatar of Sprawl               -12.5 ±2.5  win    -4.0 ±1.3 pts  (69)
+  card                 Avatar of Battle               -16.0 ±4.6  win    -4.0 ±2.0 pts  (59)

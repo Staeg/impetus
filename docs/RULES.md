@@ -59,7 +59,7 @@ For each faction, idols on its land score for the spirit it worships:
 Points are whole numbers, rounded when scored.
 
 ### Ejection
-At 0 influence the spirit swaps one card in the faction's pool for another, then becomes vagrant.
+At 0 influence the spirit swaps one card in the faction's pool for another, then becomes vagrant. The last Expand in the world cannot be swapped out.
 
 ### Worship
 Only the guiding spirit can gain a faction's Worship. It is checked when guidance begins, when the faction's land changes, and just before guidance ends. The guide takes it if nobody holds it, or if they have at least as many idols on that land as the holder.
@@ -71,7 +71,7 @@ A faction with no land loses its gold and returns on a new land anywhere in the 
 
 - Every guide is ejected as it begins. The new goal is the highest score plus twice the lobby goal. If Era 1 is skipped, AI plays it as a time-lapse, scores reset, and the goal is twice the lobby goal.
 - No new idols. Each idol pays half to its owner and half to the worshipped spirit. Affluence pays half.
-- **Guidance is four turns:** Restrain (remove one agenda type; the other three are played in a secret order), Shape (pick 1 of 3 cards for the faction), Adapt (pick 1 of 3 for yourself), Eject. Being dealt fewer than 2 cards gives 5 VP instead.
+- **Guidance is four turns:** Restrain (name one agenda type the faction will not play until its guide leaves, not even as spoils; three others from its pool follow in a secret order, and if the pool has too few, the gaps are filled with random other agendas), Shape (pick 1 of 3 cards for the faction), Adapt (pick 1 of 3 for yourself), Eject. Being dealt fewer than 2 cards gives 5 VP instead.
 - **Wars** are declared one turn and resolved the next, on a chosen stretch of border. If exactly one side is guided, that spirit chooses it. Every guide involved adds one die to either side. Spoils Expand takes the loser's battleground land, and fails if the loser no longer has it.
 - Shape and Adapt cards: `src/rules/cards.ts`, shown in the game's codex.
 

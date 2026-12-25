@@ -12,7 +12,7 @@ import { ADAPTS, SHAPES } from "./cards";
 import { SCENES } from "./scenes";
 import { AGENDAS, IDOLS, MODS, RACES, type Agenda, type Answer, type Beat, type BeatKind, type Decision, type Dice, type FactionState, type GameEvent, type Mod, type Option, type Part, type PlayerState, type ScoreLine, type Setup, type State, type War } from "./types";
 
-export const RULES_VERSION = 1;
+export const RULES_VERSION = 2;
 export interface Save { version: number; setup: Setup; log: ({ player: number; decision: number; answer: Answer } | { ai: number })[] }
 
 const START_MODS: Record<Biome, Partial<Record<Mod, number>>> = {
@@ -123,6 +123,11 @@ export class Game {
     this.answers.clear();
     this.pending = [];
     return out;
+  }
+  /** The cards a people may draw from: its pool, without the agenda it is restrained from. */
+  private willing(f: FactionState): Agenda[] {
+    const may = f.pool.filter((a) => a !== f.restrained);
+    return may.length ? may : AGENDAS.filter((a) => a !== f.restrained);
   }
   private gain(f: FactionState, gold: number) { f.gold += gold; f.gained.gold += gold; }
   private regard(a: Biome, b: Biome, by: number) { this.fac(a).regard[b] += by; this.fac(b).regard[a] += by; }
@@ -264,9 +269,10 @@ export class Game {
       const f = this.fac(d.faction!), p = s.players[d.player], o = got[i][0];
       if (d.kind === "restrain") {
         f.restrained = o.agenda!;
-        const rest = [...f.pool];
-        rest.splice(rest.indexOf(o.agenda!), 1);
-        f.queue = this.shuffle(rest).slice(0, 3);
+        f.queue = this.shuffle(this.willing(f)).slice(0, 3);
+        // Too few cards left: the people make up the rest with anything else.
+        while (f.queue.length < 3) f.queue.push(this.pick(AGENDAS.filter((a) => a !== o.agenda)));
+        f.queue = this.shuffle(f.queue);
         this.emit({ t: "restrain", faction: f.id, agenda: o.agenda! });
       } else if (d.kind === "shape") {
         f.shapes.push(o.card!);
@@ -535,8 +541,8 @@ export class Game {
       const f = this.fac(w.f);
       const ground = w.war.ground && (w.war.a === w.from ? w.war.ground.a : w.war.ground.b);
       const targets = s.era === 2 ? (ground ? [ground] : []) : [...new Map(border(s, w.f, w.from).map((p) => [key(...p.b), p.b])).values()];
-      if (f.guide === null) { list.push({ f: w.f, from: w.from, agenda: this.pick(f.pool), target: ground, mod: null, auto: true }); continue; }
-      const hand = [...new Set(this.shuffle(f.pool).slice(0, 1 + s.players[f.guide].influence))];
+      if (f.guide === null) { list.push({ f: w.f, from: w.from, agenda: this.pick(this.willing(f)), target: ground, mod: null, auto: true }); continue; }
+      const hand = [...new Set(this.shuffle(this.willing(f)).slice(0, 1 + s.players[f.guide].influence))];
       const options = this.cardOptions(hand, targets);
       if (options.length === 1) { list.push({ f: w.f, from: w.from, agenda: options[0].agenda!, target: options[0].hex ?? null, mod: null, auto: false }); continue; }
       asks.push(this.decision(f.guide, "spoils", [{ id: "agenda", options }], { faction: w.f, war: { ...w.war } }));
@@ -649,18 +655,25 @@ export class Game {
     return m;
   }
 
+  /** Without a single Expand no land would ever rise again, and no idol wake. */
+  private lastExpand() { return this.all.flatMap((f) => f.pool).filter((a) => a === "expand").length === 1; }
   private *ejections(leaving: PlayerState[]): Generator<Decision[], void, void> {
     const asks = leaving.map((p) => {
       const f = this.fac(p.guiding!);
       return this.decision(p.id, "eject", [
-        { id: "remove", options: AGENDAS.filter((a) => f.pool.includes(a)).map((agenda) => ({ agenda })) },
+        { id: "remove", options: AGENDAS.filter((a) => f.pool.includes(a) && !(a === "expand" && this.lastExpand())).map((agenda) => ({ agenda })) },
         { id: "add", options: AGENDAS.map((agenda) => ({ agenda })) },
       ], { faction: f.id });
     });
     const got = yield* this.ask(asks);
     asks.forEach((d, i) => {
       const p = this.state.players[d.player], f = this.fac(d.faction!);
-      const swap = (out: Agenda, into: Agenda) => { f.pool[f.pool.indexOf(out)] = into; this.emit({ t: "swap", faction: f.id, player: p.id, out, in: into }); };
+      const swap = (out: Agenda, into: Agenda) => {
+        // Two spirits leaving at once may each take out what was not yet the last one.
+        if (out === "expand" && this.lastExpand()) into = out;
+        f.pool[f.pool.indexOf(out)] = into;
+        this.emit({ t: "swap", faction: f.id, player: p.id, out, in: into });
+      };
       swap(got[i][0].agenda!, got[i][1].agenda!);
       if (p.adapts.includes("Changer of Ways")) swap(this.pick(f.pool), this.pick(AGENDAS));
       this.worship(f);

@@ -1,0 +1,8 @@
+trial restrain, 4 seats, both, 190 games
+
+DUSK, 190 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 6.8 VP of lead (0.0 to 10.2) and 3.3 points of win chance
+  without              trade                           +1.4 ±0.9  win    -0.0 ±0.6 pts  (127)
+  without              steal                           +0.1 ±0.5  win    +0.2 ±0.4 pts  (175)
+  without              change                          -0.4 ±0.5  win    +0.3 ±0.4 pts  (124)
+  without              expand                          -2.0 ±1.5  win    -1.0 ±0.9 pts  (73)

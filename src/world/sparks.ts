@@ -51,7 +51,7 @@ export class Sparks extends THREE.Points<THREE.BufferGeometry, THREE.ShaderMater
       if (this.life[i] <= 0) { this.fade[i * 2] = 0; continue; }
       live = true;
       this.life[i] -= dt;
-      const j = i * 3, k = Math.exp(-this.kind[j] * dt), t = 1 - this.life[i] / this.span[i];
+      const j = i * 3, k = Math.exp(-this.kind[j] * dt), t = Math.min(1, 1 - this.life[i] / this.span[i]); // past 1 the fade below would be NaN, which bloom turns into a flash
       this.vel[j] *= k; this.vel[j + 1] = this.vel[j + 1] * k - this.kind[j + 1] * dt; this.vel[j + 2] *= k;
       for (let a = 0; a < 3; a++) this.pos[j + a] += this.vel[j + a] * dt;
       this.fade[i * 2] = Math.max(0, Math.min(1, t * 8) * (1 - t) ** 1.3);

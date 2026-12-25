@@ -10,7 +10,7 @@ import { AGENDAS, IDOLS, MODS, type Decision, type Option, type Part, type War }
 import type { App, Panel } from "./app";
 import { Chronicle, Crests, Inspector, Mine, Top } from "./hud";
 import { Codex, Leave } from "./screens";
-import { AppContext, Icon } from "./parts";
+import { AppContext, Icon, Signs } from "./parts";
 import { Tray } from "./tray";
 
 export async function rehearse(app: App) {
@@ -44,7 +44,7 @@ export async function rehearse(app: App) {
     box.style.setProperty("--fade", String([0.3, 0.7, 1, 0.5][i % 4])); box.style.setProperty("--shift", `${i * 1.3}px`);
     render(<AppContext.Provider value={a}>
       <Top /><Crests /><Inspector /><Chronicle /><Mine /><Tray />
-      {["gold", "bad", "war", "vp", "plain"].map((tone, n) => <span key={tone} class={`float ${tone}`} style={{ top: `${20 + n * 40}px` }}>+4 gold ⚀⚁⚂⚃⚄⚅ + 3 = 9 ×2</span>)}
+      {["gold", "bad", "war", "vp", "plain"].map((tone, n) => <span key={tone} class={`float ${tone}`} style={{ top: `${20 + n * 40}px` }}><Signs text="+4 gold ⚀⚁⚂⚃⚄⚅ + 3 = 9 ×2" /></span>)}
       <div id="herald"><b>Dusk</b><span>The new goal is 200 VP</span></div>
       <section id="lesson" data-ui><h3>Lesson</h3><p>Words</p><button class="icon close"><Icon name="check" /></button></section>
       {a.panel === "leave" && <Leave />}{a.panel === "codex" && <Codex />}

@@ -1,0 +1,7 @@
+trial idol, 4 seats, both, 247 games
+
+DAWN, 247 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 3.8 VP of lead (0.0 to 6.6) and 8.8 points of win chance
+  idol                 affluence                       +3.0 ±0.7  win    +5.1 ±0.9 pts  (247)
+  idol                 battle                          -0.8 ±0.5  win    -0.3 ±0.8 pts  (247)
+  idol                 sprawl                          -2.2 ±0.5  win    -4.8 ±0.8 pts  (247)

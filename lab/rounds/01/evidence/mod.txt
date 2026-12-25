@@ -1,0 +1,13 @@
+trial mod, 4 seats, both, 304 games
+
+DAWN, 184 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 5.0 VP of lead (0.0 to 9.7) and 4.3 points of win chance
+  mod                  steal                           +0.8 ±1.1  win    +0.3 ±1.1 pts  (162)
+  mod                  expand                          +0.6 ±1.2  win    +1.7 ±0.9 pts  (153)
+  mod                  trade                           -1.4 ±0.9  win    -1.9 ±1.0 pts  (162)
+
+DUSK, 120 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 0.6 VP of lead (0.0 to 2.5) and 2.6 points of win chance
+  mod                  trade                           +0.3 ±0.4  win    +0.1 ±0.7 pts  (108)
+  mod                  steal                           -0.0 ±0.4  win    +0.1 ±0.7 pts  (107)
+  mod                  expand                          -0.3 ±0.5  win    -0.2 ±0.8 pts  (105)

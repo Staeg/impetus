@@ -1,0 +1,73 @@
+survey , 4 seats, dawn, 1500 games
+turns 7.5, of them Dawn 0.0
+NEVER END: 1 games, seeds 764
+
+PER GAME
+  contests land                      0.61
+  contests people                    0.57
+  contests tied                      0.59
+  era1 expand failed: contested      6.77
+  era1 expand failed: gold           2.62
+  era1 expand failed: lost           0.12
+  era1 expand failed: nowhere        0.05
+  era1 falls                         1.64
+  era1 gold by failing               18.24
+  era1 gold by steal                 112.84
+  era1 gold by trade                 56.36
+  era1 lands raised                  4.03
+  era1 lands taken                   2.76
+  era1 played change                 10.04
+  era1 played expand                 12.87
+  era1 played steal                  15.66
+  era1 played trade                  6.71
+  era1 spoils change                 6.99
+  era1 spoils expand                 3.48
+  era1 spoils steal                  9.87
+  era1 spoils trade                  4.13
+  era1 takeovers                     3.67
+  era1 turns                         6.55
+  era1 vp                            206.94
+  era1 vp affluence                  174.49
+  era1 vp battle                     23.16
+  era1 vp from afar                  29.82
+  era1 vp sprawl                     9.29
+  era1 vp while guiding              177.12
+  era1 wars                          26.33
+  era1 wars drawn                    1.85
+  idolturns power 1                  1.80
+  idolturns power 2-3                9.04
+  idolturns power 4-6                2.54
+  idolturns power 7+                 0.10
+  peopleturns power 1                25.54
+  peopleturns power 2-3              12.48
+  peopleturns power 4-6              1.21
+  peopleturns power 7+               0.05
+  placed affluence                   6.39
+  placed battle                      1.60
+  placed sprawl                      1.60
+  vp by jungle                       32.74
+  vp by mesa                         20.61
+  vp by mountain                     27.59
+  vp by plains                       54.23
+  vp by river                        30.64
+  vp by sand                         41.13
+  vp power 1                         29.61
+  vp power 2-3                       127.91
+  vp power 4-6                       46.18
+  vp power 7+                        3.25
+  wars decided by a guide            13.06
+
+VP PER IDOL AND TURN, by the Power of the people it stands with
+  1     16.48
+  2-3   14.15
+  4-6   18.17
+  7+    32.94
+
+LEAD OVER THE 6 TURNS FROM AN EVENT (what followed, not what it caused)
+  fall, guide                    +13.7 ±3.1 (604)
+  fall, worshipped                +5.3 ±2.2 (1094)
+  takeover, loser                 -4.0 ±1.0 (5510)
+  takeover, taker                 +6.0 ±1.1 (5510)
+  tied contest                   -17.6 ±1.4 (2058)
+  war lost, worshipped            +0.9 ±0.5 (23618)
+  war won, worshipped             +5.9 ±0.4 (30085)

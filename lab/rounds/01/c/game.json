@@ -1,0 +1,1707 @@
+{
+ "variant": "rules-1",
+ "save": {
+  "version": 1,
+  "setup": {
+   "seed": 7303,
+   "goal": 100,
+   "eras": "dusk",
+   "seats": [
+    {
+     "name": "Ash"
+    },
+    {
+     "name": "Birch"
+    },
+    {
+     "name": "Cedar",
+     "ai": "keen"
+    },
+    {
+     "name": "Dune",
+     "ai": "keen"
+    },
+    {
+     "name": "Elm",
+     "ai": "keen"
+    }
+   ]
+  },
+  "log": [
+   {
+    "player": 1,
+    "decision": 57,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 56,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 61,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 65,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 71,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 67,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 73,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 74,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 77,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 81,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 84,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 86,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 94,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 88,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 90,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 92,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 102,
+    "answer": [
+     1,
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 105,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 108,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 112,
+    "answer": [
+     0,
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 114,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 119,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 117,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 132,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 131,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 137,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 138,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 141,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 142,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 143,
+    "answer": [
+     1
+    ]
+   }
+  ]
+ },
+ "seen": [
+  126,
+  126
+ ],
+ "ledger": [
+  {
+   "d": 57,
+   "player": 1,
+   "turn": 7,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 58,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "river"
+   ],
+   "altAnswer": [
+    3
+   ],
+   "gap": 8,
+   "fiction": -1,
+   "why": "Dune holds the Plains with no idol there, so guiding them wins me their worship outright. They expand for free and can reach my idol at 2,-1 in two steps; the River is richer but I cannot take its worship.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.55,
+     "due": 7,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.45,
+     "due": 10,
+     "got": 2,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 8,
+     "max": null,
+     "p": 0.5,
+     "due": 10,
+     "got": 12,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "A weak people whose idol-less worship is free attracts everybody; without the affinity for its people or land you should assume you lose the contest and also lose a tempo."
+   }
+  },
+  {
+   "d": 56,
+   "player": 0,
+   "turn": 7,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 58,
+   "probe": false,
+   "pick": [
+    "mountain"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "plains"
+   ],
+   "altAnswer": [
+    3
+   ],
+   "gap": 4,
+   "fiction": 0,
+   "why": "My only income is my Battle idol under the Jungle, which already worships me. Guiding its neighbour the Mountain lets me throw my die for the Jungle in their wars, and my Elementals affinity should win any tie. Plains would give me worship, but over a one-land people with no idol.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 5,
+     "max": null,
+     "p": 0.7,
+     "due": 10,
+     "got": 3,
+     "held": false
+    },
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 1,
+     "max": null,
+     "p": 0.72,
+     "due": 10,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "jungle",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.93,
+     "due": 10,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Being guide of a neighbour gives a say in the worshipped people's wars, but no points until the fourth turn. Dusk income is slow without a gold idol."
+   }
+  },
+  {
+   "d": 61,
+   "player": 0,
+   "turn": 7,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "mountain",
+   "beat": 59,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "steal"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 6,
+   "fiction": 1,
+   "why": "Mountain Trade is +4 gold or more on Birch's Affluence idol, on a people that worships Birch, so banning it denies a rival. Keeping Steal guarantees one Regard drop of 2 with the Jungle, which means a war where I add a die for the Jungle.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 1,
+     "max": null,
+     "p": 0.7,
+     "due": 9,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": null,
+     "max": 5,
+     "p": 0.6,
+     "due": 10,
+     "got": 18,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 3,
+    "lesson": "Banning Trade did not stop Trade. The pool held only two other cards, so the banned one came back as the third agenda. Restrain cannot remove what a people mostly is."
+   }
+  },
+  {
+   "d": 65,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 66,
+   "probe": false,
+   "pick": [
+    "mesa"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "sand"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 2,
+   "fiction": 1,
+   "why": "Dwarves are my own people so nobody can outbid me, and I get a lasting Adapt card a turn sooner than if I collide with Cedar. I cannot take Mesa's worship over Cedar's idol, so the value is the card and tempo, not points now.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": null,
+     "max": 0,
+     "p": 0.88,
+     "due": 10,
+     "got": 1,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.6,
+     "due": 11,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 5,
+     "p": 0.7,
+     "due": 11,
+     "got": 12,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Guiding your own people is a safe seat, but holding a guide without their worship builds somebody else's engine; the payoff came only through losing land."
+   }
+  },
+  {
+   "d": 71,
+   "player": 0,
+   "turn": 8,
+   "era": 2,
+   "kind": "shape",
+   "faction": "mountain",
+   "beat": 67,
+   "probe": false,
+   "pick": [
+    "Amplified Change"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "Amplified Trade"
+   ],
+   "altAnswer": [
+    2
+   ],
+   "gap": 5,
+   "fiction": -1,
+   "why": "The card is permanent and the Mountain worships Birch over Birch's own Affluence idol, so doubling Trade would be a lasting gift to a rival. Doubled Change is the least useful to Birch and gives me two chances at a Steal modifier, which provokes wars with my Jungle.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 8,
+     "p": 0.6,
+     "due": 11,
+     "got": 12,
+     "held": false
+    },
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": null,
+     "max": 6,
+     "p": 0.55,
+     "due": 11,
+     "got": 18,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Choosing the least useful card for a people that worships a rival is an odd but correct use of Shape: I am the guide, yet I want my people to be poor."
+   }
+  },
+  {
+   "d": 67,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "mesa",
+   "beat": 67,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "steal"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 2,
+   "fiction": -1,
+   "why": "Every land Mesa raises pays Cedar 5 through the Sprawl idol, and nothing Mesa grows pays me. Keeping Steal means a war on the bloated River, whose battle might even take the idol ground that keeps Mesa loyal to Cedar.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 2,
+     "min": null,
+     "max": 8,
+     "p": 0.5,
+     "due": 11,
+     "got": 24,
+     "held": false
+    },
+    {
+     "on": "wars",
+     "who": "mesa",
+     "min": null,
+     "max": 0,
+     "p": 0.6,
+     "due": 11,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Restraining the agenda a rival's idol feeds on is a quiet, reliable denial."
+   }
+  },
+  {
+   "d": 73,
+   "player": 0,
+   "turn": 8,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 68,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ]
+  },
+  {
+   "d": 74,
+   "player": 0,
+   "turn": 8,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 68,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ]
+  },
+  {
+   "d": 77,
+   "player": 1,
+   "turn": 9,
+   "era": 2,
+   "kind": "shape",
+   "faction": "mesa",
+   "beat": 76,
+   "probe": false,
+   "pick": [
+    "Glory in War"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "Pyrrhic Defeat"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 0,
+   "fiction": 2,
+   "why": "The River's hoard makes Dune the leader, and only a war that tears an idol out of it stops that. Mesa will Steal and so go to war with it; if it wins, Glory lets me both seize the idol land and rob the hoard. Pyrrhic is the realistic card since Mesa will probably lose.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.35,
+     "due": 14,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 25,
+     "max": null,
+     "p": 0.6,
+     "due": 14,
+     "got": 191,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A glorious war card is worth nothing on a people of one land: power decides war, so the shape waits for an army that never comes."
+   }
+  },
+  {
+   "d": 81,
+   "player": 0,
+   "turn": 9,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "mountain",
+   "beat": 76,
+   "probe": false,
+   "pick": [
+    "Mountain Devotion"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "Avatar of Sprawl"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 2,
+   "fiction": 1,
+   "why": "All three cards halve my only income, the Battle idol under the Jungle. Mountain Devotion is the only one with a path to pay: if the Mountain conquers the Jungle tile with my idol, I draw level with Birch, take its worship and earn triple. I expect this to take a full extra guidance, so it is mostly a tax for now.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mountain",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.2,
+     "due": 16,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 8,
+     "p": 0.65,
+     "due": 12,
+     "got": 3,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A Devotion to a people you cannot own is only a tax. Adapt can offer three cards that all make you weaker, with no way to refuse."
+   }
+  },
+  {
+   "d": 84,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "mesa",
+   "beat": 84,
+   "probe": false,
+   "pick": [
+    "Mesa Devotion"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Avatar of Sprawl"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 2,
+   "fiction": 2,
+   "why": "All three cards halve my only income, the Mountain. Devotion to my own Dwarves has the best way back: if this war costs Mesa Cedar's idol ground I take its worship, and everything it earns afterwards triples.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.3,
+     "due": 11,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 10,
+     "max": null,
+     "p": 0.45,
+     "due": 15,
+     "got": 19,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A Devotion is only as good as your hold on that people's worship, and a people without idols changes worship with every new guide. The two bets held but the card itself never paid a point."
+   }
+  },
+  {
+   "d": 86,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "change",
+   "faction": "mesa",
+   "beat": 85,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ]
+  },
+  {
+   "d": 94,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "mesa",
+   "beat": 89,
+   "probe": true,
+   "pick": [
+    "river"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mesa"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": -3,
+   "fiction": -2,
+   "why": "Betraying my own Dwarves hands the River another spoils card, mostly gold for the leader Dune. The one upside is a one in four chance that it seizes Cedar's idol ground and frees Mesa's worship for me; Mesa winning would have blunted the River and given two spoils that I choose.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "mesa",
+     "min": null,
+     "max": 0,
+     "p": 0.92,
+     "due": 10,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.25,
+     "due": 11,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 15,
+     "max": null,
+     "p": 0.55,
+     "due": 10,
+     "got": 63,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 3,
+    "lesson": "One war decided against a small people swung sixty points to a stranger: a rich many-idol empire turns every random spoils card into a jackpot. The betrayal also did free the worship."
+   }
+  },
+  {
+   "d": 88,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "mountain",
+   "beat": 89,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mountain"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": -2,
+   "why": "I hold no idol on either side. A Mountain victory would play a Trade or Steal spoil that pays Birch, while a Plains victory most likely takes a bare tile and pays nobody. I also may guide Plains next and take its unanchored worship.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.85,
+     "due": 10,
+     "got": 2,
+     "held": true
+    },
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": null,
+     "max": 10,
+     "p": 0.65,
+     "due": 10,
+     "got": 4,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Plains rolled 26 with Battle Blessing, so three dice settle any war regardless of Power. My single die was irrelevant beside it."
+   }
+  },
+  {
+   "d": 90,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "mountain",
+   "beat": 89,
+   "probe": true,
+   "pick": [
+    "river"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mountain"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": -3,
+   "fiction": -1,
+   "why": "Worse on purpose: a River win plays a spoil that pays Dune, who leads, and could hand over the tile with Birch's Affluence. I would rather have thrown my die against the leader. Dune will also back the River, so my die mostly turns a likely win into a sure one.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "river",
+     "min": 1,
+     "max": null,
+     "p": 0.98,
+     "due": 10,
+     "got": 4,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 6,
+     "max": null,
+     "p": 0.75,
+     "due": 10,
+     "got": 63,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "Dune gained 63 in the turn. The River would have won anyway, but every spoil on a gold-idol people is worth more than a whole guidance elsewhere."
+   }
+  },
+  {
+   "d": 92,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "mountain",
+   "beat": 89,
+   "probe": false,
+   "pick": [
+    "jungle"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mountain"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 2,
+   "fiction": -1,
+   "why": "The Jungle worships me and holds my Battle idol, so its win is points for me while a Mountain win can only pay Birch. My own Mountain Devotion halves the take to about 2 VP.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 2,
+     "max": null,
+     "p": 0.72,
+     "due": 10,
+     "got": 3,
+     "held": true
+    },
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 1,
+     "max": null,
+     "p": 0.76,
+     "due": 10,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Backing my worshipper worked, but a won war paid 3 VP against 63 for the trader's side: Battle idols are tiny next to Affluence in Dusk."
+   }
+  },
+  {
+   "d": 102,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "eject",
+   "faction": "mountain",
+   "beat": 92,
+   "probe": true,
+   "pick": [
+    "steal",
+    "trade"
+   ],
+   "answer": [
+    1,
+    0
+   ],
+   "alt": [
+    "trade",
+    "expand"
+   ],
+   "altAnswer": [
+    0,
+    2
+   ],
+   "gap": -5,
+   "fiction": 1,
+   "why": "Worse on purpose: a Mountain with three Trades is rich and peaceful, which pays Birch's Affluence and the River's trade income, and starves my Jungle of wars. My real choice was Expand for Trade, so that Mountain spoils could one day seize the Jungle tile with my idol.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": 8,
+     "max": null,
+     "p": 0.65,
+     "due": 13,
+     "got": 23,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 10,
+     "max": null,
+     "p": 0.6,
+     "due": 14,
+     "got": 12,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 1,
+    "lesson": "Three Trades paid Birch 12 VP and also fed the River about 3 gold a round, which paid Dune more than Birch. Trade on a neighbour of the leader is a gift to the leader."
+   }
+  },
+  {
+   "d": 105,
+   "player": 0,
+   "turn": 11,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 94,
+   "probe": true,
+   "pick": [
+    "mountain"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "river"
+   ],
+   "altAnswer": [
+    3
+   ],
+   "gap": -6,
+   "fiction": 1,
+   "why": "Worse on purpose: Mountain is where my affinity and my Devotion card point, but Birch's idol blocks me from its worship, so I will earn nothing there. Guiding the River would let me throw a die against it in every war and pick the battlegrounds, which is the only brake on Dune.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 50,
+     "max": null,
+     "p": 0.75,
+     "due": 14,
+     "got": 122,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 10,
+     "p": 0.75,
+     "due": 15,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "mountain",
+     "of": 0,
+     "min": null,
+     "max": 0,
+     "p": 0.93,
+     "due": 15,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "Following my affinity and Devotion earned nothing in four turns while Dune gained 122. Guiding a people that worships somebody else is unpaid work, and nobody was left to brake the River."
+   }
+  },
+  {
+   "d": 108,
+   "player": 0,
+   "turn": 11,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "mountain",
+   "beat": 95,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 3,
+   "fiction": 1,
+   "why": "Mountain Trade pays Birch directly and feeds the River, which pays Dune. Banning it should give at least one Change, though I expect Trades to leak back because the pool holds nothing else.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": null,
+     "max": 12,
+     "p": 0.55,
+     "due": 13,
+     "got": 23,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 7,
+     "p": 0.55,
+     "due": 13,
+     "got": 12,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Banning Trade from a pool of three Trades and a Change still let Trade be played first. The card says what a people will NOT do, then it does it."
+   }
+  },
+  {
+   "d": 112,
+   "player": 1,
+   "turn": 11,
+   "era": 2,
+   "kind": "eject",
+   "faction": "mesa",
+   "beat": 101,
+   "probe": false,
+   "pick": [
+    "steal",
+    "expand"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "alt": [
+    "steal",
+    "trade"
+   ],
+   "altAnswer": [
+    0,
+    0
+   ],
+   "gap": 3,
+   "fiction": 1,
+   "why": "Mesa has one land left and is hated; more theft only brings more wars it loses. Free expansion rebuilds it and could reach the void Sprawl idol, which would pay me triple, and a spoils Expand could seize the River's idol.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.35,
+     "due": 13,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 2,
+     "max": null,
+     "p": 0.5,
+     "due": 16,
+     "got": 1,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Tending a pool as you leave mostly serves the next guide: the vagrant after you takes both the people and its worship when no idol of yours stands there."
+   }
+  },
+  {
+   "d": 114,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 103,
+   "probe": true,
+   "pick": [
+    "jungle"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "sand"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": -3,
+   "fiction": 1,
+   "why": "The Orcs are rich and savage but worship Ash and touch nothing of mine, so whatever they win feeds a rival. Guiding the Sand would let me throw the Mesa war to my Dwarves and stop Sand trading gold into the River.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 1,
+     "max": null,
+     "p": 0.45,
+     "due": 15,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 12,
+     "max": null,
+     "p": 0.4,
+     "due": 15,
+     "got": 12,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": null,
+     "max": 0,
+     "p": 0.6,
+     "due": 13,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 1,
+    "lesson": "Guiding a people whose idols and worship are a rival's pays nothing whichever way it goes; my points came from an unattended Mountain, so my own choice of people barely moved my score."
+   }
+  },
+  {
+   "d": 119,
+   "player": 0,
+   "turn": 12,
+   "era": 2,
+   "kind": "shape",
+   "faction": "mountain",
+   "beat": 104,
+   "probe": false,
+   "pick": [
+    "Hellbound"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Amplified Trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 4,
+   "fiction": -1,
+   "why": "Amplified Trade would double the income of an idol that pays Birch, and the River would profit from each extra round. Hellbound does nearly nothing, which is the best available gift to a people I do not own, and it keeps grudges with the Plains and River alive.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": null,
+     "max": 14,
+     "p": 0.6,
+     "due": 14,
+     "got": 23,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 9,
+     "p": 0.55,
+     "due": 15,
+     "got": 12,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Still better than doubling Trade, but Hellbound does not make a people hostile or poor: the Mountain went on trading for full gold with everyone. Damnation costs a trader nothing."
+   }
+  },
+  {
+   "d": 117,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "jungle",
+   "beat": 104,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 4,
+   "fiction": -2,
+   "why": "Any Orc raid starts a war against the River that the Orcs will lose, and every River victory draws spoils that pay Dune by the dozen. Keeping them peaceful starves the leader and leaves my Mountain unrobbed.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "river",
+     "min": null,
+     "max": 2,
+     "p": 0.6,
+     "due": 15,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": null,
+     "max": 45,
+     "p": 0.6,
+     "due": 15,
+     "got": 122,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Avoiding wars did not starve the leader: ordinary Trades and one Steal on two Affluence idols with worship pay 30 to 50 a turn, so denial at the edges is too weak."
+   }
+  },
+  {
+   "d": 132,
+   "player": 0,
+   "turn": 13,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "mountain",
+   "beat": 112,
+   "probe": false,
+   "pick": [
+    "Jungle Devotion"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "Avatar of Affluence"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 7,
+   "fiction": 2,
+   "why": "The Jungle is the only people that pays me. Tripled and then halved by my Mountain card, each Jungle win should be worth about 7 VP instead of 3. Avatar of Affluence would double a kind of idol I do not have.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 7,
+     "max": null,
+     "p": 0.55,
+     "due": 17,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 1,
+     "max": null,
+     "p": 0.6,
+     "due": 17,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 60,
+     "max": null,
+     "p": 0.65,
+     "due": 16,
+     "got": 90,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "The best of three cards, yet it never paid: with Birch guiding the Jungle and Steal banned, no Jungle war was resolved. A bonus on one people is worth nothing while a rival steers it."
+   }
+  },
+  {
+   "d": 131,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "shape",
+   "faction": "jungle",
+   "beat": 112,
+   "probe": false,
+   "pick": [
+    "Amplified Expand"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Amplified Trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 2,
+   "fiction": 1,
+   "why": "Trading Orcs would mostly fatten their partners, and the River is the likeliest partner, which pays Dune. Two lands at once make the Orcs the only people who might stand up to the River.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "jungle",
+     "min": 2,
+     "max": null,
+     "p": 0.65,
+     "due": 15,
+     "got": 2,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 84,
+     "max": null,
+     "p": 0.55,
+     "due": 18,
+     "got": 90,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Shaping a neighbour to grow is far too slow against an engine that finishes the game in one guidance cycle, and the automatic second expansion took the leader's own idol ashore."
+   }
+  },
+  {
+   "d": 137,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "change",
+   "faction": "jungle",
+   "beat": 113,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    2
+   ]
+  },
+  {
+   "d": 138,
+   "player": 1,
+   "turn": 14,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "jungle",
+   "beat": 118,
+   "probe": false,
+   "pick": [
+    "Plains Devotion"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Avatar of Sprawl"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": 0,
+   "why": "I own no Sprawl idol, while my last void idol lies beside the Fae, who expand for free and love idols. But Dune is one River raid from the goal, so this hardly matters.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 42,
+     "max": null,
+     "p": 0.8,
+     "due": 14,
+     "got": 48,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 4,
+     "p": 0.8,
+     "due": 14,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 0,
+    "lesson": "Both cards offered halved the only income I had; being forced to adapt can be a net loss."
+   }
+  },
+  {
+   "d": 141,
+   "player": 1,
+   "turn": 14,
+   "era": 2,
+   "kind": "expand",
+   "faction": "jungle",
+   "beat": 119,
+   "probe": false,
+   "pick": [
+    "1,1"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 142,
+   "player": 0,
+   "turn": 14,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 119,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 143,
+   "player": 0,
+   "turn": 14,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 119,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ]
+  }
+ ],
+ "debriefs": {
+  "0": {
+   "strategy": "Dusk is won by whoever is worshipped by the people that already has many lands, several Affluence idols and Trade cards. Wars matter mainly as extra Trade and Steal spoils for that people. One guidance by its natural affinity holder locks the worship, and after that the owner may leave and still collect every turn.",
+   "surprises": [
+    "Dune scored 63 VP in one turn at t10, from four River war wins and their spoils, while my Battle idol paid 3 for a won war.",
+    "Restrain did not hold: the Mountain, told not to Trade, traded at t10, t12 and t13. The River, told not to Steal, stole at t14. It seems to fail when the pool has fewer than three other cards.",
+    "Dune took the River's worship at t7 and never needed to guide it again. Dune scored 122 VP at t11 to t14 while guiding the Plains.",
+    "Usurper and River Devotion both landed on the one player whose income was all River and largely from another spirit's idols.",
+    "The Plains with Battle Blessing won 26 to 4: three dice made Power irrelevant."
+   ],
+   "mismatches": [
+    "Hellbound sounds terrible and was harmless: a damned people trades as richly as before.",
+    "A Battle idol under Orcs with four Steal modifiers sounds like a war machine. It paid 3 VP in eight turns.",
+    "Mountain Devotion plus an affinity for Elementals sounds like destiny. It only halved my income, because Birch's single idol kept the worship.",
+    "Restrain reads as an absolute command and is not one.",
+    "Trade, the peaceful card, was the best spoil of war and the strongest scoring action in Dusk."
+   ],
+   "questions": [
+    "Can the leader's worship be broken at all in Dusk without owning an idol there? I found only war for the tile, against Power 6.",
+    "Would guiding the River at t11, with my die against it in each war, have slowed Dune enough? I judged so, but an experiment sent me elsewhere.",
+    "Is the leaky Restrain intended, or a filler rule for thin pools?",
+    "How much of this was fixed by the time-lapse Era 1, which left River with 34 gold, 5 lands and 2 Affluence idols? My start had one Battle idol.",
+    "Is Usurper too strong when it reaches the spirit worshipped by the richest people?"
+   ],
+   "dull": [
+    "Change modifiers for a people that worships a rival: I only looked for the least useful one.",
+    "Adapt at t9: all three cards halved my only income, and there was no way to refuse.",
+    "Restrain on the Mountain at t11, with a pool of Trade x3 and Change.",
+    "Support in the Plains war, beside a rival's three dice."
+   ]
+  },
+  "1": {
+   "strategy": "The game is won by worship of one large rich people that carries several Affluence idols, then multiplying it. Dune took River's worship at t7, added Usurper then River Devotion, and earned 206 VP in eight turns, all of it from River, while mostly not guiding River. Everyone else was scoring crumbs. The opening scramble for worship when Dusk begins was the decision; affinity largely settled it.",
+   "surprises": [
+    "Dune scored 63 VP in one turn at t10, through River's spoils and trades, two turns after having 21.",
+    "Betraying my own Dwarves in war freed their worship for me: losing the land with the rival's idol was the only way I found to win it.",
+    "Dune kept River's worship and scored 42 to 48 a turn while guiding the Plains; the guide of River, Elm, earned zero.",
+    "Restrain removes one copy of a card, not the type: Mountain restrained from Trade still traded, because its pool held several."
+   ],
+   "mismatches": [
+    "River was the most hated people on the board, at war with all, yet hatred cost it nothing: it won wars and grew rich. In a tale the world would bring it down.",
+    "Glory in War sounded magnificent and did little: Mesa won once, and two spoils were both Change.",
+    "Betraying your own people sounds tragic and gave the best thing I got, their worship; but it also gave Dune a jackpot.",
+    "Devotion to my own people sounded like the strongest card and never scored, since a new guide took the worship two turns later.",
+    "Orcs forbidden to steal sounds crippling and changed nothing for the leader.",
+    "Guiding a people sounds like serving yourself, but I guided for seven of eight turns and none of the 24 VP I scored came from a people I was guiding."
+   ],
+   "questions": [
+    "Is there any realistic way to break worship of a leader who owns an idol on a big people, when other seats have none there and no new idols can be placed?",
+    "How much of the 206 was Usurper and River Devotion, and how much the River's position from the time-lapse?",
+    "Would I have done better contesting River at t7, or does Dune's river affinity make that hopeless?",
+    "Should Restrain remove every copy of a type? The rules text says so, play does not."
+   ],
+   "dull": [
+    "The Change modifier picks for peoples I did not have worship of.",
+    "The jungle Expand target: none of the places paid me.",
+    "Adapt cards: every one I was offered halved my only income.",
+    "The t12 vagrant choice, with two peoples whose worship I could not take."
+   ]
+  }
+ }
+}

@@ -2,8 +2,8 @@
 import * as THREE from "three";
 
 export type AgendaSign = "trade" | "steal" | "expand" | "change";
-export type Glyph = "face" | "war" | "choice" | "mote" | "halo" | "fill" | "bar" | "coin" | AgendaSign;
-const CELLS: Glyph[] = ["face", "war", "choice", "mote", "halo", "trade", "steal", "expand", "change", "fill", "bar", "coin"];
+export type Glyph = "face" | "war" | "choice" | "chosen" | "mote" | "halo" | "fill" | "bar" | "coin" | AgendaSign;
+const CELLS: Glyph[] = ["face", "war", "choice", "mote", "halo", "trade", "steal", "expand", "change", "fill", "bar", "coin", "chosen"];
 const COLS = 4, ROWS = 4, SIZE = 128, SHARP = 2;
 
 /** Agenda signs, drawn in a 64 by 64 box. The interface uses the same drawing. */
@@ -48,10 +48,11 @@ function atlas() {
         c.beginPath(); c.moveTo(x - s * 24, y + 26); c.lineTo(x + s * 28, y - 32); c.stroke();
         c.beginPath(); c.moveTo(x - s * 30, y + 6); c.lineTo(x - s * 5, y + 28); c.stroke();
       }
-    } else if (g === "choice") {
-      c.lineWidth = 3.5; c.beginPath();
+    } else if (g === "choice" || g === "chosen") {
+      // Edges only: nothing may veil the land inside.
+      c.lineWidth = g === "chosen" ? 6 : 3.5; c.beginPath();
       for (let k = 0; k <= 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; c[k ? "lineTo" : "moveTo"](x + Math.cos(a) * 54, y + Math.sin(a) * 54); }
-      c.stroke(); soft(46, 0.34);
+      c.stroke();
     } else if (g === "mote") { soft(56, 1); c.fillStyle = "#f00"; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); }
     else if (g === "halo") soft(62, 0.8);
     else if (g === "fill") {

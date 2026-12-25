@@ -1,0 +1,6 @@
+trial support, 4 seats, both, 304 games
+
+DUSK, 304 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 8.2 VP of lead (4.8 to 10.5) and 2.9 points of win chance
+  side                 my people                       +0.7 ±0.4  win    +0.2 ±0.2 pts  (304)
+  side                 the enemy                       -0.7 ±0.4  win    -0.2 ±0.2 pts  (304)

@@ -1,5 +1,7 @@
 /** Small words that rise from places in the world: gold, points, dice. */
+import { h, render } from "preact";
 import * as THREE from "three";
+import { Signs } from "./parts";
 
 interface Item { e: HTMLElement; at: () => THREE.Vector3; t: number; row: number; text: string; n: number }
 const LIFE = 1.9;
@@ -10,9 +12,9 @@ export class Floats {
   constructor(private camera: THREE.Camera) {}
   add(text: string, at: () => THREE.Vector3, tone = "plain", colour?: string) {
     const p = at(), twin = this.live.find((i) => i.text === text && i.t < 0.3 && i.at().distanceTo(p) < 0.9);
-    if (twin) { twin.e.textContent = `${text} \u00d7${++twin.n}`; return; }
+    if (twin) { render(h(Signs, { text: `${text} \u00d7${++twin.n}` }), twin.e); return; }
     const e = document.createElement("span");
-    e.className = tone; e.textContent = text;
+    e.className = tone; render(h(Signs, { text }), e);
     if (colour) e.style.setProperty("--c", colour);
     this.box.append(e);
     // Two at one spot stack instead of covering each other.

@@ -49,7 +49,7 @@ export class Void extends THREE.Group {
             float s = stars(p2 * 0.62, 0.8) + 0.7 * stars(p1 * 1.7 + 40.0, 0.9);
             c += vec3(0.75, 0.82, 1.0) * s * uStars * hollow * 0.9;
             float horizon = smoothstep(0.3, 0.0, down);
-            c = mix(c, mix(uMid, uHigh, 0.28 + 0.4 * pow(max(dot(normalize(dir.xz), -normalize(uSunDir.xz)), 0.0), 2.0)), horizon * 0.6);
+            c = mix(c, mix(uMid, uHigh, 0.28 + 0.4 * pow(max(dot(dir.xz / max(length(dir.xz), 1e-4), -normalize(uSunDir.xz)), 0.0), 2.0)), horizon * 0.6);
             c += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
             gl_FragColor = vec4(c, 1.0);
             #include <tonemapping_fragment>

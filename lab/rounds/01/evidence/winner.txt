@@ -1,0 +1,6 @@
+trial winner, 4 seats, both, 241 games
+
+DAWN, 241 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 7.6 VP of lead (2.3 to 10.5) and 0.0 points of win chance
+  side                 my people                       +0.5 ±0.6  win    +0.4 ±0.3 pts  (241)
+  side                 the enemy                       -0.5 ±0.6  win    -0.4 ±0.3 pts  (241)

@@ -80,6 +80,11 @@ export class Stage {
     this.composer = new EffectComposer(this.renderer, target);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.32, 0.45, 1.2);
+    // Bloom would smear one broken pixel into a flash across the screen. The bits are tested because
+    // clamp() and isnan() may let NaN through on Metal.
+    const bright = this.bloom.materialHighPassFilter;
+    bright.fragmentShader = bright.fragmentShader.replace("float v = luminance(", `if (any(equal(floatBitsToUint(texture2D(tDiffuse, vUv)) & 0x7f800000u, uvec4(0x7f800000u)))) texel = vec4(0.0);
+			float v = luminance(`);
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
     this.setHour(0.12, true);

@@ -1,0 +1,15 @@
+trial remove, 4 seats, both, 313 games
+
+DAWN, 199 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 8.0 VP of lead (0.0 to 11.7) and 2.9 points of win chance
+  out                  change                          +1.5 ±1.2  win    +1.1 ±1.2 pts  (184)
+  out                  steal                           +0.0 ±1.1  win    -0.5 ±1.2 pts  (194)
+  out                  trade                           -0.5 ±1.1  win    +1.1 ±1.2 pts  (182)
+  out                  expand                          -1.3 ±1.6  win    -2.0 ±1.4 pts  (149)
+
+DUSK, 114 decisions. Lead after 6 turns and win chance, against the average of what was on offer
+  STAKES: options typically differ by 5.5 VP of lead (0.0 to 11.1) and 5.1 points of win chance
+  out                  trade                           +1.6 ±1.2  win    +1.4 ±1.1 pts  (82)
+  out                  expand                          +0.1 ±1.6  win    +2.0 ±1.5 pts  (57)
+  out                  change                          +0.1 ±1.9  win    +1.1 ±1.3 pts  (82)
+  out                  steal                           -1.5 ±1.5  win    -3.2 ±1.2 pts  (100)

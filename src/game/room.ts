@@ -87,7 +87,7 @@ export class Host implements Room {
       this.line = line;
       line.up.onRequest((m, c) => this.hear(m as unknown as Up, c.userId, c.peerId) as unknown as JsonValue);
       line.net.onPeerLeave(({ peerId }) => this.gone(peerId));
-      line.net.onError((e) => { if (e.code === "relay-failed") { this.trouble = "offline"; this.onChange(); } });
+      line.net.onError((e) => { if (e.code === "relay-failed") { this.trouble = "offline"; this.onChange(); } else if (e.code === "peer-connect-failed" && this.lobby.phase === "lobby" && !this.trouble) { this.trouble = "blocked"; this.onChange(); } });
     }).catch((e: unknown) => { console.error(e); this.trouble = "offline"; this.onChange(); });
   }
   /** Carries on with a kept game. Called once the listeners are in place. */
@@ -112,6 +112,7 @@ export class Host implements Room {
   }
   private welcome(id: string, user: string, peer: string, name: string) {
     const people = this.lobby.people;
+    this.unblock();
     let n = this.ids.indexOf(id);
     // Someone who closed the page comes back with a new tab: give them the seat they left.
     if (n < 0) n = this.ids.findIndex((x, i) => i > 0 && x.startsWith(`${user}/`) && !people[i].here);
@@ -127,6 +128,8 @@ export class Host implements Room {
     this.tell();
     if (this.lobby.phase === "game") this.rules?.send({ kind: "again", seat: people[n].seat });
   }
+  /** The hint about a failed connection is only for the lobby, until somebody gets in. */
+  private unblock() { if (this.trouble === "blocked") this.trouble = null; }
   /** Those who watch sit at -1, -2 and so on. */
   private spare() { return Math.min(0, ...this.lobby.people.map((p) => p.seat)) - 1; }
   private gone(peer: string) {
@@ -157,6 +160,7 @@ export class Host implements Room {
 
   begin(aiNames: string[]) {
     if (!this.able) return;
+    this.unblock();
     const l = this.lobby, n = () => crypto.getRandomValues(new Uint32Array(1))[0] >>> 1;
     let seat = 0, out = -1;
     for (const p of l.people) p.seat = p.watch ? out-- : seat++;

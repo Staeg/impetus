@@ -12,6 +12,7 @@ Guidance for coding agents working in this repository.
 
 Impetus, a static TypeScript + Three.js + Preact page for GitHub Pages. No server.
 
+- `lab/`: the balancing and design lab. Start at `lab/README.md`; `lab/JOURNAL.md` says what comes next.
 - `docs/RULES.md`: current game rules. `docs/archive/`: old design documents, not maintained.
 - `REDESIGN_PLAN.md`: the plan the rebuild followed: visual rules, budgets, playtest checkpoints.
 
@@ -25,6 +26,7 @@ npm run size                   # download budget, also checked before deploying
 npm run playtest               # plays the built page in Chrome; add sections: -- size,speed,slow,layout,learn,rooms,offline
 node tools/clarity.mjs         # photographs random boards, also in grey and as seen with colour blindness
 node tools/online.mjs          # one room over the real public relays
+node lab/check.mjs             # is the balance lab sound?
 ```
 
 ## Code map

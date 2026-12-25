@@ -1,0 +1,104 @@
+survey , 4 seats, dusk, 1500 games
+turns 21.5, of them Dawn 8.8
+Dawn's leader wins 26%, Dawn's last 26%
+
+PER GAME
+  contests land                      1.99
+  contests people                    1.21
+  contests tied                      1.77
+  era1 expand failed: contested      4.14
+  era1 expand failed: gold           4.89
+  era1 expand failed: lost           0.20
+  era1 expand failed: nowhere        0.04
+  era1 falls                         1.69
+  era1 gold by failing               17.60
+  era1 gold by steal                 129.60
+  era1 gold by trade                 76.60
+  era1 lands raised                  8.43
+  era1 lands taken                   4.54
+  era1 played change                 10.04
+  era1 played expand                 16.23
+  era1 played steal                  17.62
+  era1 played trade                  8.97
+  era1 spoils change                 6.06
+  era1 spoils expand                 6.00
+  era1 spoils steal                  11.47
+  era1 spoils trade                  5.46
+  era1 swells                        0.00
+  era1 takeovers                     4.39
+  era1 turns                         7.81
+  era1 vp                            223.64
+  era1 vp affluence                  137.83
+  era1 vp battle                     58.33
+  era1 vp from afar                  42.35
+  era1 vp sprawl                     27.48
+  era1 vp while guiding              181.29
+  era1 wars                          31.04
+  era1 wars drawn                    2.05
+  era2 expand failed: contested      0.12
+  era2 expand failed: gold           3.59
+  era2 expand failed: lost           0.21
+  era2 expand failed: nowhere        0.05
+  era2 falls                         0.65
+  era2 gold by failing               12.66
+  era2 gold by steal                 383.35
+  era2 gold by trade                 65.45
+  era2 lands raised                  2.99
+  era2 lands taken                   2.74
+  era2 played change                 12.00
+  era2 played expand                 5.37
+  era2 played steal                  35.53
+  era2 played trade                  10.22
+  era2 spoils change                 4.57
+  era2 spoils expand                 4.04
+  era2 spoils steal                  28.37
+  era2 spoils trade                  4.10
+  era2 swells                        0.05
+  era2 takeovers                     10.68
+  era2 turns                         12.69
+  era2 vp                            447.14
+  era2 vp affluence                  275.21
+  era2 vp battle                     135.55
+  era2 vp from afar                  259.90
+  era2 vp sprawl                     28.97
+  era2 vp while guiding              187.24
+  era2 wars                          36.70
+  era2 wars drawn                    2.24
+  idolturns power 1                  8.38
+  idolturns power 2-3                42.99
+  idolturns power 4-6                48.14
+  idolturns power 7+                 20.26
+  peopleturns power 1                41.12
+  peopleturns power 2-3              53.01
+  peopleturns power 4-6              23.58
+  peopleturns power 7+               5.29
+  placed affluence                   3.98
+  placed battle                      3.47
+  placed sprawl                      3.44
+  vp by jungle                       113.47
+  vp by mesa                         70.37
+  vp by mountain                     92.20
+  vp by plains                       155.83
+  vp by river                        102.31
+  vp by sand                         136.60
+  vp power 1                         32.63
+  vp power 2-3                       222.89
+  vp power 4-6                       270.26
+  vp power 7+                        145.00
+  wars decided by a guide            15.39
+
+VP PER IDOL AND TURN, by the Power of the people it stands with
+  1     3.89
+  2-3   5.18
+  4-6   5.61
+  7+    7.16
+
+LEAD OVER THE 6 TURNS FROM AN EVENT (what followed, not what it caused)
+  fall, guide                     +3.8 ±1.5 (1005)
+  fall, worshipped                +1.9 ±1.1 (2191)
+  swell                          +26.9 ±5.6 (85)
+  takeover, loser                 -2.1 ±0.3 (22613)
+  takeover, taker                 +2.8 ±0.3 (22613)
+  tied contest                    -6.9 ±0.6 (5651)
+  war lost, worshipped            -0.6 ±0.2 (82809)
+  war won, worshipped             +4.7 ±0.2 (86391)

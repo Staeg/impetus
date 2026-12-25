@@ -3,7 +3,7 @@ import type { ComponentChildren } from "preact";
 import { createContext } from "preact";
 import { useContext, useEffect, useReducer } from "preact/hooks";
 import { CLOTH, NAMES, PLAYERS, type Biome, type IdolKind } from "../world/biomes";
-import type { Agenda } from "../rules/types";
+import type { Agenda, Race } from "../rules/types";
 import type { App } from "./app";
 
 export const AppContext = createContext<App>(null as never);
@@ -31,16 +31,36 @@ export const IdolIcon = ({ kind, size = 20 }: { kind: IdolKind; size?: number })
 
 const ICON = {
   menu: "M4 7H20M4 12H20M4 17H20", codex: "M5 4H16A3 3 0 0 1 19 7V20H8A3 3 0 0 1 5 17ZM9 8H15M9 12H15", home: "M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15", spirits: "M12 3C7 3 6 8 6 12C6 17 5 19 4 21L8 19L12 21L16 19L20 21C19 19 18 17 18 12C18 8 17 3 12 3M10 10h.1M14 10h.1",
-  close: "M6 6L18 18M18 6L6 18", gold: "M12 4a8 8 0 1 0 .1 0M12 9a3 3 0 1 0 .1 0", power: "M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z", war: "M6 5L18 19M18 5L6 19M4 14L9 19M20 14L15 19", skip: "M5 5L13 12L5 19ZM17 5V19", replay: "M6 12a6 6 0 1 0 2-4.5M8 3V8H13", check: "M5 13L10 18L19 7",
+  close: "M6 6L18 18M18 6L6 18", power: "M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z", war: "M6 5L18 19M18 5L6 19M4 14L9 19M20 14L15 19", skip: "M5 5L13 12L5 19ZM17 5V19", replay: "M6 12a6 6 0 1 0 2-4.5M8 3V8H13", check: "M5 13L10 18L19 7",
 } as const;
 export const Icon = ({ name, size = 20 }: { name: keyof typeof ICON; size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[name]} /></svg>;
 
-export const Crest = ({ b, size = 26 }: { b: Biome; size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L20.7 7V17L12 22L3.3 17V7Z" fill={css(CLOTH[b])} stroke="#17133c" stroke-width="1" /><path d={GLYPH[b]} fill="none" stroke="#17133c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>;
-const GLYPH: Record<Biome, string> = {
-  mountain: "M6.5 16L10.5 8.5L13 12.5L14.5 10.5L17.5 16", mesa: "M6.5 16H8.5V10H15.5V16H17.5M8.5 13H15.5", sand: "M6 11C8 8 10 8 12 11S16 14 18 11M6 15.5C8 12.5 10 12.5 12 15.5S16 18 18 15.5",
-  plains: "M8 16.5V10.5M12 16.5V7.5M16 16.5V10.5M6 16.5H18", river: "M9 6.5C13 9 7 12 11 14.5C12.5 15.5 12 17 11.5 18M13.5 6.5C17 9 11.5 12 15 14.5C16.5 15.5 16 17 15.5 18", jungle: "M12 17.5V11M12 13C7 13 7 7.5 12 7C17 7.5 17 13 12 13",
+const HEX = "M12 2L20.7 7V17L12 22L3.3 17V7Z";
+const RACE: Record<Race, string> = {
+  Elves: "M9 6.5C16.5 8 16.5 16 9 17.5M9 6.5V17.5M6.5 12H18M15.6 9.8L18 12L15.6 14.2",
+  Orcs: "M12 6V18M12 8C9.8 9 8 8.2 6.8 6.8C6 9 6 12 6.8 14.2C8 12.8 9.8 12 12 13C14.2 12 16 12.8 17.2 14.2C18 12 18 9 17.2 6.8C16 8.2 14.2 9 12 8",
+  Fae: "M12 8V17M12 12C10.5 7 6 6.5 6.5 10C6.8 12 9.5 12.6 12 12C9 13 7.5 16.8 9.8 16.8C11.2 16.8 12 14.5 12 12C13.5 7 18 6.5 17.5 10C17.2 12 14.5 12.6 12 12C15 13 16.5 16.8 14.2 16.8C12.8 16.8 12 14.5 12 12",
+  Dwarves: "M7.5 7.5H15L17 9.5V11.5H7.5ZM12 11.5V18",
+  Goblins: "M5.5 8.5L9 10C10 8 14 8 15 10L18.5 8.5L15.8 13C15 16 13.5 17.2 12 17.2S9 16 8.2 13ZM10.6 12.4h.1M13.4 12.4h.1",
+  Elementals: "M12.5 6C13 9 16.5 10.3 16.5 13.8A4.5 4.2 0 0 1 7.5 13.8C7.5 11.8 8.5 10.8 9.4 9.8C9.8 11 10.6 11.4 11.3 11C12.3 10 11.6 8 12.5 6Z",
 };
-export const Land = ({ b }: { b: Biome }) => <span class="land"><Crest b={b} size={18} />{NAMES[b]}</span>;
+/** The land gives the hex its colour, the people its sign. Without a land it is colourless; without a people it is blank. */
+export const Crest = ({ b, race, size = 26 }: { b?: Biome; race?: Race; size?: number }) => {
+  const ink = b ? "#17133c" : "#f4efff";
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={HEX} fill={b ? css(CLOTH[b]) : "rgb(244 239 255 / .1)"} stroke={ink} stroke-width="1" />{race && <path d={RACE[race]} fill="none" stroke={ink} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />}</svg>;
+};
+/** A spirit's bond: the hex of its land beside the sign of its people. */
+export const Affinity = ({ b, race }: { b: Biome; race: Race }) => <span class="bond" role="img" aria-label={`Affinity: ${NAMES[b]}, ${race}`} title={`Affinity: ${NAMES[b]}, ${race}`}><Crest b={b} size={20} /><Crest race={race} size={20} /></span>;
+
+/** Gold and Regard, wherever a label counts them. */
+export const Coin = ({ size = 16 }: { size?: number }) => <svg class="sign" width={size} height={size} viewBox="0 0 24 24" role="img" aria-label="gold"><circle cx="12" cy="12" r="10" fill="#f6b91c" stroke="#8a4f00" stroke-width="1.6" /><circle cx="12" cy="12" r="6.6" fill="#ffd24a" stroke="#b87408" stroke-width="1.5" /><path d="M12 8.4L15.1 10.2V13.8L12 15.6L8.9 13.8V10.2Z" fill="#b87408" /><path d="M5 9.2A7.8 7.8 0 0 1 9.2 5" fill="none" stroke="#fff6c8" stroke-width="1.7" stroke-linecap="round" /></svg>;
+export const Handshake = ({ size = 18 }: { size?: number }) => <svg class="sign" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Regard"><path d="M1.5 5.5L4.5 5V14.5L1.5 15M22.5 5.5L19.5 5V14.5L22.5 15M4.5 6.8H8.5L11.5 8M19.5 6.8H14.5C13 6.8 12 7.4 11 8.6L8.6 11.4C10 13 12 12.4 13.4 10.8L18 14.6M4.5 13.6L9.6 18.2C10.8 19.2 12.2 18.4 12 17.2C13.4 18.4 15 17.4 14.6 16C16 16.8 17.4 16 17.2 14.4L19.5 13.4" /></svg>;
+/** A short text with the words gold and Regard shown as their signs, each kept on one line with the word or number before it. */
+export const Signs = ({ text }: { text: string }) => <>{text.split(/((?:\S+ )?\b(?:gold|regard)\b)/i).map((t, i) => {
+  if (i % 2 === 0) return t;
+  const [, before, word] = /^(.*?)(gold|regard)$/i.exec(t)!;
+  return <span key={i} class="count">{before}{word.toLowerCase() === "gold" ? <Coin /> : <Handshake />}</span>;
+})}</>;
 
 /** A word that opens its codex entry. */
 export const Term = ({ to, children }: { to: string; children?: ComponentChildren }) => {

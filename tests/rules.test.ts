@@ -50,6 +50,18 @@ describe("500 full games", () => {
   it("only leave a faction without land when the void is gone", () => {
     for (const g of games) for (const b of g.beats) if (b.kind === "score") for (const f of BIOMES) if (!power(b.after, f)) expect(Object.keys(b.after.owner)).toHaveLength(61);
   });
+  it("never see a people play what it is restrained from", () => {
+    let kept = 0;
+    for (const g of games) for (const b of g.beats) for (const e of b.events) {
+      if (e.t !== "agenda" && e.t !== "spoils") continue;
+      const no = b.after.factions[e.faction].restrained;
+      if (no) { kept++; if (e.agenda === no) throw new Error(`seed ${g.setup.seed}, turn ${b.turn}: ${e.faction} played ${no}`); }
+    }
+    expect(kept).toBeGreaterThan(1000);
+  });
+  it("always keep an Expand somewhere, so land can rise", () => {
+    for (const g of games) expect(BIOMES.some((b) => g.state.factions[b].pool.includes("expand"))).toBe(true);
+  });
   it("are about as long as in the old game", () => {
     const len = (eras: string) => { const l = games.filter((g) => g.setup.eras === eras && g.setup.seed % 7 !== 1).map((g) => g.state.turn).sort((a, b) => a - b); return { short: l[0], median: l[l.length >> 1], long: l.at(-1)! }; };
     console.log("turns", { dawn: len("dawn"), both: len("both"), dusk: len("dusk") });
@@ -65,6 +77,19 @@ describe("500 full games", () => {
 });
 
 describe("one game", () => {
+  it("does not let two spirits leaving together take the last two Expands", () => {
+    const g = new Game(setup(4, 2, "dawn", 2));
+    for (const b of BIOMES) g.state.factions[b].pool = ["trade", "trade", "trade", "trade"];
+    const last = [BIOMES[0], BIOMES[1]];
+    for (const b of last) g.state.factions[b].pool[0] = "expand";
+    // Both guide one of the two, then swap Expand for Trade as they leave.
+    while (g.state.turn < 6) {
+      const d = g.pending.find((p) => g.owed(p.player).includes(p))!;
+      const pick = d.parts.map((p) => Math.max(0, p.options.findIndex((o) => (p.id === "guide" ? o.faction === last[d.player] : p.id === "remove" ? o.agenda === "expand" : o.agenda === "trade"))));
+      expect(g.answer(d.player, d.id, pick)).toBeNull();
+    }
+    expect(BIOMES.flatMap((b) => g.state.factions[b].pool).filter((a) => a === "expand")).toHaveLength(1);
+  });
   it("is the same for the same seed and answers, in any order of answering", () => {
     const a = finish(new Game(setup(77, 4, "both", 4)), 3);
     const b = new Game(a.setup), log = a.save().log.slice();

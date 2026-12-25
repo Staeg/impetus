@@ -1,0 +1,3422 @@
+{
+ "variant": "rules-1",
+ "save": {
+  "version": 1,
+  "setup": {
+   "seed": 7301,
+   "goal": 100,
+   "eras": "both",
+   "seats": [
+    {
+     "name": "Ash"
+    },
+    {
+     "name": "Birch"
+    },
+    {
+     "name": "Cedar",
+     "ai": "keen"
+    },
+    {
+     "name": "Dune",
+     "ai": "keen"
+    }
+   ]
+  },
+  "log": [
+   {
+    "player": 1,
+    "decision": 2,
+    "answer": [
+     3,
+     2,
+     13
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 1,
+    "answer": [
+     1,
+     1,
+     15
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 7,
+    "answer": [
+     4
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 6,
+    "answer": [
+     6
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 9,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 17,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 18,
+    "answer": [
+     7
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 21,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 22,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 24,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 26,
+    "answer": [
+     1,
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 27,
+    "answer": [
+     1,
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 30,
+    "answer": [
+     2,
+     2,
+     6
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 31,
+    "answer": [
+     1,
+     1,
+     8
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 34,
+    "answer": [
+     4
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 35,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 42,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 43,
+    "answer": [
+     6
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 51,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 55,
+    "answer": [
+     2,
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 54,
+    "answer": [
+     2,
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 58,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 59,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 62,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 63,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 66,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 69,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 70,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 71,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 72,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 74,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 75,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 79,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 77,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 81,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 82,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 89,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 90,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 95,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 93,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 96,
+    "answer": [
+     1,
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 97,
+    "answer": [
+     1,
+     3
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 101,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 100,
+    "answer": [
+     4
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 104,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 107,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 113,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 114,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 116,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 118,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 119,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 120,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 124,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 121,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 125,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 126,
+    "answer": [
+     2
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 127,
+    "answer": [
+     1
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 128,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 1,
+    "decision": 129,
+    "answer": [
+     0
+    ]
+   },
+   {
+    "player": 0,
+    "decision": 137,
+    "answer": [
+     1
+    ]
+   }
+  ]
+ },
+ "seen": [
+  120,
+  120
+ ],
+ "ledger": [
+  {
+   "d": 2,
+   "player": 1,
+   "turn": 2,
+   "era": 1,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 9,
+   "probe": false,
+   "pick": [
+    "plains",
+    "sprawl",
+    "-2,0"
+   ],
+   "answer": [
+    3,
+    2,
+    13
+   ],
+   "alt": [
+    "plains",
+    "affluence",
+    "-2,0"
+   ],
+   "altAnswer": [
+    3,
+    1,
+    13
+   ],
+   "gap": 3,
+   "fiction": 2,
+   "why": "Plains is my own land so I get it uncontested, and its two Expand gifts let it take the idol for free this turn. An idol only Plains touches cannot be snatched, and every later land pays 5.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 5,
+     "max": null,
+     "p": 0.85,
+     "due": 2,
+     "got": 5,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 15,
+     "max": null,
+     "p": 0.55,
+     "due": 5,
+     "got": 5,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 3,
+     "max": null,
+     "p": 0.5,
+     "due": 5,
+     "got": 1,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Sprawl pays its first land at once but then stalls: one guidance yields one or two real growth turns before gold runs dry."
+   }
+  },
+  {
+   "d": 1,
+   "player": 0,
+   "turn": 2,
+   "era": 1,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 9,
+   "probe": false,
+   "pick": [
+    "mesa",
+    "affluence",
+    "-2,2"
+   ],
+   "answer": [
+    1,
+    1,
+    15
+   ],
+   "alt": [
+    "sand",
+    "affluence",
+    "2,-2"
+   ],
+   "altAnswer": [
+    2,
+    1,
+    37
+   ],
+   "gap": 5,
+   "fiction": 1,
+   "why": "Mesa trades for 3+ gold and my land affinity guarantees I get it. Trade now, expand onto the idol next turn, then every later trade is about 8 VP. The place touches only Mesa so nobody else takes the idol.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.85,
+     "due": 3,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 8,
+     "max": null,
+     "p": 0.65,
+     "due": 4,
+     "got": 2,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 18,
+     "max": null,
+     "p": 0.55,
+     "due": 7,
+     "got": 12,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "The idol paid little in its first six turns, but at Dusk its ownership won back the richest trading people. An idol's real yield is the claim on worship it leaves behind."
+   }
+  },
+  {
+   "d": 7,
+   "player": 1,
+   "turn": 2,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "plains",
+   "beat": 10,
+   "probe": false,
+   "pick": [
+    "expand -2,0"
+   ],
+   "answer": [
+    4
+   ],
+   "alt": [
+    "expand 0,0"
+   ],
+   "altAnswer": [
+    2
+   ],
+   "gap": 7,
+   "fiction": 0,
+   "why": "The land is free and carries my idol, so it pays 5 now and switches on the engine. Nobody else touches it, so the centre can be fought over by others.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 5,
+     "max": 5,
+     "p": 0.93,
+     "due": 2,
+     "got": 5,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.65,
+     "due": 4,
+     "got": 1,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "A private idol next to a free expansion is a guaranteed opening."
+   }
+  },
+  {
+   "d": 6,
+   "player": 0,
+   "turn": 2,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "mesa",
+   "beat": 10,
+   "probe": true,
+   "pick": [
+    "change"
+   ],
+   "answer": [
+    6
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": -6,
+   "fiction": 0,
+   "why": "Deliberately worse. With 0 gold Mesa cannot reach the idol until it trades, so investing in a modifier first delays the idol a full turn and costs me one guided trade worth about 8 VP. The permanent modifier only pays back slowly once I am gone.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 4,
+     "p": 0.75,
+     "due": 4,
+     "got": 2,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.75,
+     "due": 4,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 12,
+     "max": null,
+     "p": 0.5,
+     "due": 7,
+     "got": 12,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Change as an opening was not worse: an expand modifier makes the first land free, so it does the job that trade gold would have done."
+   }
+  },
+  {
+   "d": 9,
+   "player": 0,
+   "turn": 2,
+   "era": 1,
+   "kind": "change",
+   "faction": "mesa",
+   "beat": 10,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 6,
+   "fiction": -1,
+   "why": "An expand modifier makes land free at power 1, so I can expand onto the idol next turn without trading first. That recovers the tempo I gave up.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.75,
+     "due": 3,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A free first expansion replaces a whole trade turn, so an expand modifier early costs no tempo compared with trading."
+   }
+  },
+  {
+   "d": 17,
+   "player": 0,
+   "turn": 3,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "mesa",
+   "beat": 18,
+   "probe": false,
+   "pick": [
+    "expand -2,2"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "expand 0,0"
+   ],
+   "altAnswer": [
+    4
+   ],
+   "gap": 3,
+   "fiction": 0,
+   "why": "Free and uncontested, puts my affluence idol on land now. The centre holds two idols that would also pay me, but three rivals can reach it and a tie fails.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.97,
+     "due": 3,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 8,
+     "max": null,
+     "p": 0.6,
+     "due": 4,
+     "got": 2,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "The uncontested corner worked while rivals wasted turns colliding on the centre, but an idol on a small poor people pays slowly and thieves cancel it."
+   }
+  },
+  {
+   "d": 18,
+   "player": 1,
+   "turn": 3,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "plains",
+   "beat": 18,
+   "probe": false,
+   "pick": [
+    "expand -3,0"
+   ],
+   "answer": [
+    7
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    8
+   ],
+   "gap": 2,
+   "fiction": -2,
+   "why": "I have no gold, so this fails on purpose: failing pays 3 gold with two Expand gifts, which buys the next two lands. Failure is the best income the Dwarves have.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "plains",
+     "min": 3,
+     "max": null,
+     "p": 0.93,
+     "due": 3,
+     "got": 3,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.55,
+     "due": 6,
+     "got": 1,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Failing an Expand with Expand gifts is worth as much as a Trade with company; being poor is a resource."
+   }
+  },
+  {
+   "d": 21,
+   "player": 0,
+   "turn": 4,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "mesa",
+   "beat": 22,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "steal"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 4,
+   "fiction": 0,
+   "why": "Trade is 3 gold plus one per other trader or expander, about 9 VP on my idol. Steal takes only 2 gold and starts a war with Birch's stronger Plains, though it would let me beat the Jungle for spoils.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 8,
+     "max": null,
+     "p": 0.75,
+     "due": 4,
+     "got": 2,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Being robbed the same turn eats a trade's score as well as its gold, so a lone trader beside thieves earns almost nothing."
+   }
+  },
+  {
+   "d": 22,
+   "player": 1,
+   "turn": 4,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "plains",
+   "beat": 22,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 2,
+   "fiction": 1,
+   "why": "Stealing drops Mesa to -2 Regard and starts a war I am favoured in, 3 power to 2. Winning gives me a choice of spoils, perhaps their land, on top of a stolen gold; Change is just one random gift for a faction I am about to leave.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.57,
+     "due": 4,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 5,
+     "max": null,
+     "p": 0.32,
+     "due": 4,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "A draw, yet stealing for gold was good anyway and the war cost nothing; a guided victim can choose to lose to someone else."
+   }
+  },
+  {
+   "d": 24,
+   "player": 0,
+   "turn": 4,
+   "era": 1,
+   "kind": "winner",
+   "faction": "mesa",
+   "beat": 26,
+   "probe": true,
+   "pick": [
+    "jungle"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "mesa"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": -7,
+   "fiction": -2,
+   "why": "Deliberately worse. Winning gives me a spoils card I choose: Trade is 6 VP at once, Expand takes the Jungle's only land. Conceding hands a random spoils card to a people nobody worships, and a quarter of the time it takes one of my two lands.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": null,
+     "max": -1,
+     "p": 0.35,
+     "due": 4,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 5,
+     "p": 0.5,
+     "due": 6,
+     "got": 12,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 0,
+    "lesson": "Conceding a war to a people with nothing to offer you costs real land; naming the winner is only valuable to the side you profit from."
+   }
+  },
+  {
+   "d": 26,
+   "player": 0,
+   "turn": 4,
+   "era": 1,
+   "kind": "eject",
+   "faction": "mesa",
+   "beat": 29,
+   "probe": false,
+   "pick": [
+    "steal",
+    "trade"
+   ],
+   "answer": [
+    1,
+    0
+   ],
+   "alt": [
+    "change",
+    "trade"
+   ],
+   "altAnswer": [
+    3,
+    0
+   ],
+   "gap": 2,
+   "fiction": 1,
+   "why": "Mesa keeps worshipping me and will play random cards. With two trades out of four and two trade modifiers, half its turns are 3 or more gold, 6 or more VP. Its Steal is worth 1 gold and starts a war with the rich Jungle.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 12,
+     "max": null,
+     "p": 0.6,
+     "due": 8,
+     "got": 27,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.75,
+     "due": 8,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Stacking a people's pool with one card pays off most in Dusk, where Restrain can turn a stacked pool into the same card three times in a row."
+   }
+  },
+  {
+   "d": 27,
+   "player": 1,
+   "turn": 4,
+   "era": 1,
+   "kind": "eject",
+   "faction": "plains",
+   "beat": 29,
+   "probe": false,
+   "pick": [
+    "steal",
+    "expand"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "alt": [
+    "change",
+    "steal"
+   ],
+   "altAnswer": [
+    3,
+    1
+   ],
+   "gap": 7,
+   "fiction": 1,
+   "why": "The Dwarves keep worshipping me while I wander, so a second Expand makes them grow half the time on their own, 5 VP each, with 5 gold saved. Dropping Steal keeps them out of wars that could cost them the idol's land.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.62,
+     "due": 8,
+     "got": 1,
+     "held": false
+    },
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.75,
+     "due": 8,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "Improving a faction you must leave is a gift to whoever comes next, since you are the one player barred from returning."
+   }
+  },
+  {
+   "d": 30,
+   "player": 0,
+   "turn": 5,
+   "era": 1,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 31,
+   "probe": false,
+   "pick": [
+    "plains",
+    "sprawl",
+    "-3,0"
+   ],
+   "answer": [
+    2,
+    2,
+    6
+   ],
+   "alt": [
+    "jungle",
+    "affluence",
+    "0,2"
+   ],
+   "altAnswer": [
+    4,
+    1,
+    25
+   ],
+   "gap": 6,
+   "fiction": 2,
+   "why": "Birch cannot guide its own worshippers and I am the only one with an affinity for Dwarves, so Plains is mine for certain. Expanding onto my idol ties Birch's idol count and takes the worship, and then every land pays 10 VP from two Sprawl idols. Plains has the gold and modifiers for two expansions.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.88,
+     "due": 5,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 20,
+     "max": null,
+     "p": 0.65,
+     "due": 7,
+     "got": 10,
+     "held": false
+    },
+    {
+     "on": "lead",
+     "who": 0,
+     "min": 15,
+     "max": null,
+     "p": 0.6,
+     "due": 8,
+     "got": -84,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Two rivals can trade engines by the same trick: matching one idol is enough to steal a people's worship, so nobody's worship is safe the turn their guidance ends."
+   }
+  },
+  {
+   "d": 31,
+   "player": 1,
+   "turn": 5,
+   "era": 1,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 31,
+   "probe": false,
+   "pick": [
+    "mesa",
+    "affluence",
+    "-3,2"
+   ],
+   "answer": [
+    1,
+    1,
+    8
+   ],
+   "alt": [
+    "sand",
+    "sprawl",
+    "2,-2"
+   ],
+   "altAnswer": [
+    2,
+    2,
+    35
+   ],
+   "gap": 8,
+   "fiction": 1,
+   "why": "Ash cannot return to Mesa because it worships them. If Mesa takes my idol for free this turn I tie Ash's one idol and inherit both, so each gold in a pool with two Trades and two Trade gifts pays me 4 VP.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.72,
+     "due": 5,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 16,
+     "max": null,
+     "p": 0.62,
+     "due": 7,
+     "got": 72,
+     "held": true
+    },
+    {
+     "on": "gold",
+     "who": "mesa",
+     "min": 4,
+     "max": null,
+     "p": 0.65,
+     "due": 7,
+     "got": 18,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Follow your rival into the faction they just left: one idol steals theirs. Ash did the same to me in the same turn."
+   }
+  },
+  {
+   "d": 34,
+   "player": 1,
+   "turn": 5,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "mesa",
+   "beat": 32,
+   "probe": false,
+   "pick": [
+    "expand -3,2"
+   ],
+   "answer": [
+    4
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 12,
+   "fiction": 1,
+   "why": "Taking my own idol for free ties Ash one to one, which turns the Elves' worship to me and makes both Affluence idols pay me before I trade. Trading now would pay Ash.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.95,
+     "due": 5,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 12,
+     "max": null,
+     "p": 0.7,
+     "due": 7,
+     "got": 72,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "One matching idol inherits the rival's whole investment: worship flips on a tie."
+   }
+  },
+  {
+   "d": 35,
+   "player": 0,
+   "turn": 5,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "plains",
+   "beat": 32,
+   "probe": true,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "expand -3,0"
+   ],
+   "altAnswer": [
+    7
+   ],
+   "gap": -10,
+   "fiction": -1,
+   "why": "Deliberately worse. Plains already has gold for two expansions and has no trade modifiers, so trading only delays taking Birch's worship and loses one 10 VP expansion turn of the three I have.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "plains",
+     "min": 3,
+     "max": null,
+     "p": 0.55,
+     "due": 5,
+     "got": 4,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 18,
+     "max": null,
+     "p": 0.5,
+     "due": 7,
+     "got": 10,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 2,
+     "p": 0.65,
+     "due": 5,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 1,
+    "lesson": "Hoarding gold on a people that scores land just postpones points; gold there has no use beyond the next one or two lands."
+   }
+  },
+  {
+   "d": 42,
+   "player": 1,
+   "turn": 6,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "mesa",
+   "beat": 41,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 7,
+   "fiction": 1,
+   "why": "Two Affluence idols now pay 4 VP per gold and Ash is sure to be expanding, which feeds a trader. If anyone else trades it is a windfall.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 8,
+     "max": null,
+     "p": 0.72,
+     "due": 6,
+     "got": 72,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 16,
+     "max": null,
+     "p": 0.45,
+     "due": 6,
+     "got": 72,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 3,
+    "lesson": "A trader with company earns its worshipper far more than land does, and a steal from a crowded centre earns more still."
+   }
+  },
+  {
+   "d": 43,
+   "player": 0,
+   "turn": 6,
+   "era": 1,
+   "kind": "agenda",
+   "faction": "plains",
+   "beat": 41,
+   "probe": false,
+   "pick": [
+    "expand -3,0"
+   ],
+   "answer": [
+    6
+   ],
+   "alt": [
+    "expand -2,1"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 12,
+   "fiction": 2,
+   "why": "Uncontested. It ties Birch's idol count on Plains, takes the worship and should pay 10 VP at once from two Sprawl idols.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 10,
+     "max": null,
+     "p": 0.9,
+     "due": 6,
+     "got": 10,
+     "held": true
+    },
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.7,
+     "due": 10,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Taking a rival's idol-bearing people by matching idols doubles every later gain, but 10 VP a land is tiny next to a multi-modifier Steal on an Affluence idol."
+   }
+  },
+  {
+   "d": 51,
+   "player": 1,
+   "turn": 6,
+   "era": 1,
+   "kind": "spoils",
+   "faction": "mesa",
+   "beat": 46,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 13,
+   "fiction": -1,
+   "why": "Last turn's spoils trade seemed to count everyone who had already traded or expanded that turn. If so, Mountain and two expanders make this another 6 gold, 24 VP across two idols; if not, it is still 1 gold.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 44,
+     "max": null,
+     "p": 0.75,
+     "due": 6,
+     "got": 72,
+     "held": true
+    },
+    {
+     "on": "gold",
+     "who": "mesa",
+     "min": 6,
+     "max": null,
+     "p": 0.7,
+     "due": 6,
+     "got": 12,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 3,
+    "lesson": "Spoils agendas count everyone who acted that turn AND every other spoils trade, so a crowded war turn multiplies a Trade into the biggest payout in the game."
+   }
+  },
+  {
+   "d": 55,
+   "player": 1,
+   "turn": 6,
+   "era": 1,
+   "kind": "eject",
+   "faction": "mesa",
+   "beat": 48,
+   "probe": false,
+   "pick": [
+    "change",
+    "trade"
+   ],
+   "answer": [
+    2,
+    0
+   ],
+   "alt": [
+    "trade",
+    "steal"
+   ],
+   "altAnswer": [
+    0,
+    1
+   ],
+   "gap": 8,
+   "fiction": 1,
+   "why": "Dusk falls now and Mesa keeps worshipping me with two Affluence idols. A third Trade makes it bring in gold three turns in four when left alone, with 10 gold in hand if it ever expands instead.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "mesa",
+     "min": 10,
+     "max": null,
+     "p": 0.6,
+     "due": 9,
+     "got": 16,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 15,
+     "max": null,
+     "p": 0.55,
+     "due": 9,
+     "got": 7,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "Again the parting gift went to the rival who follows; an ejected spirit should sabotage a land where a rival idol matches their own."
+   }
+  },
+  {
+   "d": 54,
+   "player": 0,
+   "turn": 6,
+   "era": 1,
+   "kind": "eject",
+   "faction": "plains",
+   "beat": 48,
+   "probe": false,
+   "pick": [
+    "change",
+    "expand"
+   ],
+   "answer": [
+    2,
+    2
+   ],
+   "alt": [
+    "change",
+    "steal"
+   ],
+   "altAnswer": [
+    2,
+    1
+   ],
+   "gap": 7,
+   "fiction": 1,
+   "why": "Plains now worships me with two Sprawl idols, one of them mine, so each land is about 7 or 8 VP even at Dusk rates. A failed Expand gives 3 gold, more than its trade, so three Expand cards alternate between paying for land and raising it.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.6,
+     "due": 11,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.6,
+     "due": 10,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 20,
+     "max": null,
+     "p": 0.6,
+     "due": 11,
+     "got": 63,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A people of four lands cannot afford a fifth on failure gold while a thief robs it every turn; Sprawl stalls just as Affluence takes off."
+   }
+  },
+  {
+   "d": 58,
+   "player": 0,
+   "turn": 7,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 51,
+   "probe": false,
+   "pick": [
+    "mesa"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    4
+   ],
+   "gap": 25,
+   "fiction": 1,
+   "why": "My land affinity guarantees Mesa, and my one idol there ties Birch's, so its worship returns to me the moment I arrive. Then each gold is worth 3 VP to me and 1 to Birch, on a people whose pool is three trades and an expand.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "mesa",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.95,
+     "due": 7,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 30,
+     "max": null,
+     "p": 0.75,
+     "due": 10,
+     "got": 55,
+     "held": true
+    },
+    {
+     "on": "lead",
+     "who": 0,
+     "min": 0,
+     "max": null,
+     "p": 0.35,
+     "due": 10,
+     "got": -95,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Matching idols retook the best trading people, yet a people that robs all its neighbours out-earned it five to one; the choice of people mattered less than who held the thieves."
+   }
+  },
+  {
+   "d": 59,
+   "player": 1,
+   "turn": 7,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 51,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    4
+   ],
+   "gap": 9,
+   "fiction": 1,
+   "why": "My Sprawl idol there ties Ash's, so guiding Plains wins their worship back at once, and my affinity makes it certain. Then Mesa and Plains both pay me while Dune is locked out of its Jungle.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 1,
+     "min": 1,
+     "max": null,
+     "p": 0.88,
+     "due": 10,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 18,
+     "max": null,
+     "p": 0.6,
+     "due": 10,
+     "got": 11,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.65,
+     "due": 10,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Every spirit leapt into the faction another had just left. With one idol each, two idols on a land make worship a revolving door."
+   }
+  },
+  {
+   "d": 62,
+   "player": 0,
+   "turn": 7,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "mesa",
+   "beat": 52,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 12,
+   "fiction": 0,
+   "why": "Without Expand the three remaining cards are all Trade, each at least 3 gold and more with partners, at 3 VP a gold to me. An Expand turn scores nothing here.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "mesa",
+     "min": 9,
+     "max": null,
+     "p": 0.6,
+     "due": 9,
+     "got": 16,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 36,
+     "max": null,
+     "p": 0.6,
+     "due": 9,
+     "got": 27,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Three guaranteed trades still lose most of their score to one thief that steals from everybody each turn; Affluence is paid on net gain."
+   }
+  },
+  {
+   "d": 63,
+   "player": 1,
+   "turn": 7,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "plains",
+   "beat": 52,
+   "probe": true,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "expand"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": -3,
+   "fiction": 2,
+   "why": "Experiment: three Expands in a row sounds like an empire on the march, but with no gold and a cost of 2 the pattern is fail, grow, fail: about one land. Keeping one Trade should fund as many or more lands.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": null,
+     "max": 1,
+     "p": 0.75,
+     "due": 9,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 10,
+     "max": null,
+     "p": 0.4,
+     "due": 9,
+     "got": 7,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Neither option mattered: Steal resolves before Expand, so beside a thieving giant an Expander's savings never survive to be spent."
+   }
+  },
+  {
+   "d": 66,
+   "player": 1,
+   "turn": 7,
+   "era": 2,
+   "kind": "ground",
+   "faction": null,
+   "beat": 56,
+   "probe": false,
+   "pick": [
+    "0,-1/-1,0"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 69,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "shape",
+   "faction": "plains",
+   "beat": 58,
+   "probe": false,
+   "pick": [
+    "Glory in War"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "Unilateral Agreement"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 3,
+   "fiction": 2,
+   "why": "Plains is the biggest people, never attacks, but hostile neighbours keep attacking it, and three quarters of its spoils draws are free Expands that pay Sprawl. Two draws per win is nearly two chances of land.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.85,
+     "due": 8,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.5,
+     "due": 12,
+     "got": 2,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 7,
+     "max": null,
+     "p": 0.65,
+     "due": 8,
+     "got": 6,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "A people with power and hostile neighbours is a good home for Glory in War even if it never declares war."
+   }
+  },
+  {
+   "d": 70,
+   "player": 0,
+   "turn": 8,
+   "era": 2,
+   "kind": "shape",
+   "faction": "mesa",
+   "beat": 58,
+   "probe": false,
+   "pick": [
+    "Turn the Other Cheek"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "Havoc"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 1,
+   "fiction": 0,
+   "why": "None of these touch Mesa's trading. Resetting grudges may spare it a second war with the Jungle, whose battleground would be an idol. Havoc does nothing since Mesa has no Change card.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 10,
+     "max": null,
+     "p": 0.65,
+     "due": 8,
+     "got": 17,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 0,
+     "max": null,
+     "p": 0.7,
+     "due": 12,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Clearing a grudge does nothing when the enemy's next multi-modifier Steal recreates it the same turn."
+   }
+  },
+  {
+   "d": 71,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "expand",
+   "faction": "plains",
+   "beat": 59,
+   "probe": false,
+   "pick": [
+    "-2,1"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 72,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "support",
+   "faction": "plains",
+   "beat": 64,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mountain"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 6,
+   "fiction": 2,
+   "why": "Two dice plus 4 power against one die plus 1 is nearly certain, and Glory in War then draws twice for a land that pays 7.5.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.95,
+     "due": 8,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.85,
+     "due": 8,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Winning a war against a one-land people is hollow when several victors choose the same prize: they all come away with nothing."
+   }
+  },
+  {
+   "d": 74,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "spoils",
+   "faction": "plains",
+   "beat": 65,
+   "probe": true,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "expand 0,-1"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": -4,
+   "fiction": -2,
+   "why": "Experiment: winning a war to open a market while the Orcs' last land lies open looks timid. I expect a free land now to beat the gold, although three traders this turn make it about 5 gold and rival victors may collide over that same land.",
+   "bets": [
+    {
+     "on": "gold",
+     "who": "plains",
+     "min": 5,
+     "max": null,
+     "p": 0.65,
+     "due": 8,
+     "got": 8,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.55,
+     "due": 11,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "The market beat the conquest: gold did arrive while the land grabs collided. But unspent gold beside the Fae was stolen before it could become land."
+   }
+  },
+  {
+   "d": 75,
+   "player": 1,
+   "turn": 8,
+   "era": 2,
+   "kind": "spoils",
+   "faction": "plains",
+   "beat": 65,
+   "probe": false,
+   "pick": [
+    "expand 0,-1"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 3,
+   "fiction": 2,
+   "why": "With the trade already in hand, the Mountain's only land pays 7.5 VP if no other victor grabs it at the same moment. Another trade is only gold for later.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.6,
+     "due": 8,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 7,
+     "max": null,
+     "p": 0.6,
+     "due": 8,
+     "got": 6,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Many simultaneous wins over one loser cancel each other's conquest, so being ganged up on protects the victim's land."
+   }
+  },
+  {
+   "d": 79,
+   "player": 0,
+   "turn": 9,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "mesa",
+   "beat": 68,
+   "probe": false,
+   "pick": [
+    "Usurper"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "Plains Devotion"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 6,
+   "fiction": 2,
+   "why": "Both peoples I trade with Birch, Mesa and Plains, carry one idol of each of us, so full pay from Birch's idols lifts each gain by about a third at no cost. Plains Devotion would halve Mesa, which is earning right now.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 35,
+     "max": null,
+     "p": 0.55,
+     "due": 10,
+     "got": 38,
+     "held": true
+    },
+    {
+     "on": "lead",
+     "who": 0,
+     "min": 10,
+     "max": null,
+     "p": 0.5,
+     "due": 11,
+     "got": -99,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Usurper is good exactly where you share a people with a rival's idol."
+   }
+  },
+  {
+   "d": 77,
+   "player": 1,
+   "turn": 9,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "plains",
+   "beat": 68,
+   "probe": false,
+   "pick": [
+    "Avatar of Sprawl"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "Changer of Ways"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 3,
+   "fiction": 2,
+   "why": "Plains can pay for its next two Expands, so doubling Sprawl makes them 15 VP each. The price is my Affluence on Mesa being halved for the rest of the game, which roughly cancels it later.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 28,
+     "max": null,
+     "p": 0.6,
+     "due": 10,
+     "got": 5,
+     "held": false
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 2,
+     "max": null,
+     "p": 0.65,
+     "due": 10,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 40,
+     "max": null,
+     "p": 0.55,
+     "due": 14,
+     "got": 6,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 2,
+    "lesson": "Avatar of Sprawl needs a people with gold and no thieves next door; I assumed gold I could see was gold I could spend."
+   }
+  },
+  {
+   "d": 81,
+   "player": 1,
+   "turn": 9,
+   "era": 2,
+   "kind": "expand",
+   "faction": "plains",
+   "beat": 69,
+   "probe": false,
+   "pick": [
+    "-2,-1"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "-2,1"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": -1,
+   "why": "A quiet place in my own back country: nobody can collide with me and it opens no new border. The Affluence idol at -2,1 would mostly help whoever guides Plains next.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": 15,
+     "max": null,
+     "p": 0.85,
+     "due": 9,
+     "got": 1,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 3,
+    "lesson": "Three neighbours stealing in one turn wiped out seven gold; saving is impossible at a crowded border. Money must be spent the moment it arrives."
+   }
+  },
+  {
+   "d": 82,
+   "player": 1,
+   "turn": 9,
+   "era": 2,
+   "kind": "ground",
+   "faction": null,
+   "beat": 73,
+   "probe": false,
+   "pick": [
+    "0,-1/-1,0"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 89,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "expand",
+   "faction": "plains",
+   "beat": 78,
+   "probe": false,
+   "pick": [
+    "-2,-1"
+   ],
+   "answer": [
+    1
+   ]
+  },
+  {
+   "d": 90,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "plains",
+   "beat": 83,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "mountain"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 9,
+   "fiction": 1,
+   "why": "Spoils are now the only way Plains can grow, since every coin it earns is stolen first. A double draw from an Expand-heavy pool with doubled Sprawl means 15 VP for each land taken.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.96,
+     "due": 10,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.6,
+     "due": 10,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Spoils Expand still costs gold, and spoils Steals land first, so even a double draw after victory bought nothing."
+   }
+  },
+  {
+   "d": 95,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "plains",
+   "beat": 83,
+   "probe": true,
+   "pick": [
+    "jungle"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "plains"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": -10,
+   "fiction": -2,
+   "why": "Experiment: betraying my own worshippers to the thieving Fae. I expect Plains to lose the war, lose its chance at two spoils draws of 15 VP each, and pay Cedar a Battle bonus.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 2,
+     "max": null,
+     "p": 0.8,
+     "due": 10,
+     "got": 3,
+     "held": true
+    },
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": null,
+     "max": 1,
+     "p": 0.8,
+     "due": 10,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": null,
+     "max": -1,
+     "p": 0.12,
+     "due": 10,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 1,
+    "lesson": "Helping the giant was as bad as it looked: Cedar went from a non-entity to the lead, as each Fae victory became another Steal from everyone. The betrayed Dwarves lost no land, though."
+   }
+  },
+  {
+   "d": 93,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "support",
+   "faction": "mesa",
+   "beat": 83,
+   "probe": false,
+   "pick": [
+    "mesa"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 7,
+   "fiction": 1,
+   "why": "The battleground is the land holding my idol. A Mesa win gives it a card that is three quarters Trade, at 4 VP a gold, and denies the Jungle another ruinous Steal for Cedar and Dune.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "mesa",
+     "min": 0,
+     "max": null,
+     "p": 0.8,
+     "due": 10,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "wars",
+     "who": "mesa",
+     "min": 1,
+     "max": null,
+     "p": 0.35,
+     "due": 10,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "A lone supporting die rarely beats a stronger people with its own guide; the loss cost gold rather than land because the winner's stacked pool drew Steal."
+   }
+  },
+  {
+   "d": 96,
+   "player": 0,
+   "turn": 10,
+   "era": 2,
+   "kind": "eject",
+   "faction": "mesa",
+   "beat": 86,
+   "probe": false,
+   "pick": [
+    "expand",
+    "trade"
+   ],
+   "answer": [
+    1,
+    0
+   ],
+   "alt": [
+    "expand",
+    "change"
+   ],
+   "altAnswer": [
+    1,
+    3
+   ],
+   "gap": 4,
+   "fiction": 1,
+   "why": "Four trades make Mesa a certain 3 or more gold every turn at 4 VP a gold for as long as it worships me. The Jungle's owners are likely to end the game within a turn or two, so only immediate income matters.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 10,
+     "max": null,
+     "p": 0.5,
+     "due": 11,
+     "got": 8,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "A stacked trade pool gives a steady floor, but only for as long as the thieves leave something."
+   }
+  },
+  {
+   "d": 97,
+   "player": 1,
+   "turn": 10,
+   "era": 2,
+   "kind": "eject",
+   "faction": "plains",
+   "beat": 86,
+   "probe": false,
+   "pick": [
+    "expand",
+    "change"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "alt": [
+    "trade",
+    "expand"
+   ],
+   "altAnswer": [
+    0,
+    2
+   ],
+   "gap": 0,
+   "fiction": 0,
+   "why": "Plains cannot keep gold beside the Fae, so more Expands only fail. Change might bring the Expand gift that makes land cheap enough to survive robbery, though the game is likely to end before it matters.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": null,
+     "max": 0,
+     "p": 0.65,
+     "due": 12,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 2,
+     "min": 50,
+     "max": null,
+     "p": 0.7,
+     "due": 11,
+     "got": 8,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "With a thief in the middle and the end near, what you leave in a pool hardly matters."
+   }
+  },
+  {
+   "d": 101,
+   "player": 1,
+   "turn": 11,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 88,
+   "probe": true,
+   "pick": [
+    "mountain"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    4
+   ],
+   "gap": -18,
+   "fiction": 1,
+   "why": "Experiment: going home to my beloved Orcs, who carry no idols and one land. It earns nothing and leaves the Jungle to steal freely, when I could have tried to seize and restrain the runaway Fae.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 12,
+     "p": 0.7,
+     "due": 13,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 2,
+     "min": 50,
+     "max": null,
+     "p": 0.65,
+     "due": 13,
+     "got": 46,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 1,
+    "lesson": "Homecoming to the Orcs earned nothing, as expected. But the 'good' choice, Jungle, would also have failed: Dune's Fae affinity beats anyone without a Jungle affinity, as it beat Ash."
+   }
+  },
+  {
+   "d": 100,
+   "player": 0,
+   "turn": 11,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 88,
+   "probe": false,
+   "pick": [
+    "jungle"
+   ],
+   "answer": [
+    4
+   ],
+   "alt": [
+    "plains"
+   ],
+   "altAnswer": [
+    2
+   ],
+   "gap": 25,
+   "fiction": 2,
+   "why": "Cedar needs 50 and the Jungle makes that in a turn. Guiding it silences its Steal this turn, lets me add my die against it in both wars, and lets me Restrain Steal so it can only Expand afterwards. I gain no worship, but otherwise the game ends now.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 2,
+     "min": null,
+     "max": 49,
+     "p": 0.65,
+     "due": 11,
+     "got": 8,
+     "held": true
+    },
+    {
+     "on": "gold",
+     "who": "jungle",
+     "min": null,
+     "max": 20,
+     "p": 0.5,
+     "due": 13,
+     "got": 60,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": 10,
+     "max": null,
+     "p": 0.45,
+     "due": 12,
+     "got": 10,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "A runaway people can only be stopped by guiding it, but its idol owner can take it back by affinity, so two rivals can pass one engine between them."
+   }
+  },
+  {
+   "d": 104,
+   "player": 1,
+   "turn": 11,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "mountain",
+   "beat": 89,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 4,
+   "fiction": -1,
+   "why": "One small land that steals only starts wars it loses, and each loss hands the Fae another Steal and Dune the game. Trading also feeds Mesa, where I still own an idol.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "jungle",
+     "min": 2,
+     "max": null,
+     "p": 0.6,
+     "due": 12,
+     "got": 1,
+     "held": false
+    },
+    {
+     "on": "gold",
+     "who": "mountain",
+     "min": 8,
+     "max": null,
+     "p": 0.5,
+     "due": 14,
+     "got": 3,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 2,
+    "lesson": "Restrain says the people will NOT steal, yet they stole next turn: it removes one card, not the agenda, when the pool holds duplicates."
+   }
+  },
+  {
+   "d": 107,
+   "player": 1,
+   "turn": 11,
+   "era": 2,
+   "kind": "ground",
+   "faction": null,
+   "beat": 93,
+   "probe": false,
+   "pick": [
+    "1,-1/0,-1"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 113,
+   "player": 0,
+   "turn": 12,
+   "era": 2,
+   "kind": "vagrant",
+   "faction": null,
+   "beat": 98,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "sand"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 10,
+   "fiction": 1,
+   "why": "My idol there ties Birch's, so the worship comes to me at once and a land pays 10 VP with Usurper. The Sand has no idols and is robbed by three neighbours.",
+   "bets": [
+    {
+     "on": "worship",
+     "who": "plains",
+     "of": 0,
+     "min": 1,
+     "max": null,
+     "p": 0.95,
+     "due": 12,
+     "got": 1,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 45,
+     "max": null,
+     "p": 0.65,
+     "due": 13,
+     "got": 96,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Retaking worship on Plains by matching idols was certain, but worship of a people too poor to act is worth nothing."
+   }
+  },
+  {
+   "d": 114,
+   "player": 0,
+   "turn": 12,
+   "era": 2,
+   "kind": "restrain",
+   "faction": "plains",
+   "beat": 99,
+   "probe": false,
+   "pick": [
+    "trade"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "change"
+   ],
+   "altAnswer": [
+    2
+   ],
+   "gap": 3,
+   "fiction": 0,
+   "why": "The Jungle robs up to 4 gold from Plains before Expand resolves, so traded gold vanishes the same turn. A Change can lower the cost of land for good, and gold cannot be stolen out of a modifier.",
+   "bets": [
+    {
+     "on": "lands",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.35,
+     "due": 15,
+     "got": 0,
+     "held": false
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Nothing a robbed people plays matters: its gold is gone before Expand resolves."
+   }
+  },
+  {
+   "d": 116,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "shape",
+   "faction": "mountain",
+   "beat": 99,
+   "probe": false,
+   "pick": [
+    "Amplified Change"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Amplified Steal"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": -1,
+   "why": "No idol stands on the Mountain, so nothing I shape here can score soon. Two modifiers do no harm, while doubling its Steal would rouse the Fae and feed Dune's war spoils.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 50,
+     "max": null,
+     "p": 0.8,
+     "due": 14,
+     "got": 96,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 8,
+     "p": 0.7,
+     "due": 14,
+     "got": 0,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "A guided people with no idol gives four turns of decisions that cannot score."
+   }
+  },
+  {
+   "d": 118,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "support",
+   "faction": "mountain",
+   "beat": 105,
+   "probe": false,
+   "pick": [
+    "mountain"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "sand"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": 1,
+   "why": "Standing by the Orcs keeps their only land and gives me a spoils choice, probably Trade, which also pays gold into Mesa where my idol sits.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "mountain",
+     "min": 1,
+     "max": null,
+     "p": 0.72,
+     "due": 12,
+     "got": 1,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "A supported war is worth winning only if an idol can cash it; bare Mountain made victory empty."
+   }
+  },
+  {
+   "d": 119,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "spoils",
+   "faction": "mountain",
+   "beat": 106,
+   "probe": false,
+   "pick": [
+    "change"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "trade"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 1,
+   "fiction": 0,
+   "why": "A trade would give Mesa 3 gold, which pays Ash several times what it pays me. Two gifts at once at least arm the Orcs in case the game lasts.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 8,
+     "p": 0.75,
+     "due": 12,
+     "got": 2,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 1,
+    "lesson": "Amplified Change gave only one modifier when the Change came as spoils; the card reads as if it should be two."
+   }
+  },
+  {
+   "d": 120,
+   "player": 1,
+   "turn": 12,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 106,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    2
+   ]
+  },
+  {
+   "d": 124,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "adapt",
+   "faction": "mountain",
+   "beat": 109,
+   "probe": false,
+   "pick": [
+    "Avatar of Battle"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "Sand Devotion"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 0,
+   "fiction": 1,
+   "why": "Both cards halve everything I actually earn. Battle idols at least exist, on the Jungle, while nothing of anyone's stands on Sand.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 1,
+     "min": null,
+     "max": 3,
+     "p": 0.8,
+     "due": 14,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 24,
+     "max": null,
+     "p": 0.9,
+     "due": 13,
+     "got": 70,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Avatars and Devotions stack their halvings, so a second Adapt can be purely harmful with no way to refuse."
+   }
+  },
+  {
+   "d": 121,
+   "player": 0,
+   "turn": 13,
+   "era": 2,
+   "kind": "shape",
+   "faction": "plains",
+   "beat": 109,
+   "probe": true,
+   "pick": [
+    "Hellbound"
+   ],
+   "answer": [
+    2
+   ],
+   "alt": [
+    "Globalization"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": -1,
+   "fiction": -2,
+   "why": "Deliberately worse, though barely. Plains has no Steal, so the other two cards are blanks, while Hellbound stops it ever mending its quarrel with the Mountain and Jungle. The game probably ends this turn, so the real difference is close to nothing.",
+   "bets": [
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 24,
+     "max": null,
+     "p": 0.8,
+     "due": 13,
+     "got": 70,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 0,
+     "min": null,
+     "max": 15,
+     "p": 0.75,
+     "due": 13,
+     "got": 4,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": false,
+    "surprise": 0,
+    "lesson": "Hellbound sounds damning, but on a people already hated and with no Trade it is a blank, as were the two Steal cards offered."
+   }
+  },
+  {
+   "d": 125,
+   "player": 0,
+   "turn": 13,
+   "era": 2,
+   "kind": "expand",
+   "faction": "plains",
+   "beat": 110,
+   "probe": false,
+   "pick": [
+    "-2,1"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 126,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 110,
+   "probe": false,
+   "pick": [
+    "expand"
+   ],
+   "answer": [
+    2
+   ]
+  },
+  {
+   "d": 127,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "change",
+   "faction": "mountain",
+   "beat": 110,
+   "probe": false,
+   "pick": [
+    "steal"
+   ],
+   "answer": [
+    1
+   ]
+  },
+  {
+   "d": 128,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "ground",
+   "faction": null,
+   "beat": 115,
+   "probe": false,
+   "pick": [
+    "1,-1/0,-1"
+   ],
+   "answer": [
+    0
+   ]
+  },
+  {
+   "d": 129,
+   "player": 1,
+   "turn": 13,
+   "era": 2,
+   "kind": "support",
+   "faction": "mountain",
+   "beat": 116,
+   "probe": false,
+   "pick": [
+    "mountain"
+   ],
+   "answer": [
+    0
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    1
+   ],
+   "gap": 1,
+   "fiction": 2,
+   "why": "A Mountain win denies Cedar and Dune a Battle payout. Dune's three dice and Pyrrhic Defeat mean the Fae profit either way, so this is mostly honour.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "mountain",
+     "min": null,
+     "max": 0,
+     "p": 0.55,
+     "due": 13,
+     "got": 0,
+     "held": true
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 24,
+     "max": null,
+     "p": 0.95,
+     "due": 13,
+     "got": 70,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "Pyrrhic Defeat and Battle Blessing made the giant's war results irrelevant to its income."
+   }
+  },
+  {
+   "d": 137,
+   "player": 0,
+   "turn": 13,
+   "era": 2,
+   "kind": "support",
+   "faction": "plains",
+   "beat": 116,
+   "probe": false,
+   "pick": [
+    "plains"
+   ],
+   "answer": [
+    1
+   ],
+   "alt": [
+    "jungle"
+   ],
+   "altAnswer": [
+    0
+   ],
+   "gap": 3,
+   "fiction": 2,
+   "why": "A Plains win draws two spoils and half of its cards take Jungle land for 10 VP. Dune's Battle Blessing gives the Jungle four dice to my two, so it is unlikely, but helping the Jungle earns Dune its last points.",
+   "bets": [
+    {
+     "on": "wars",
+     "who": "plains",
+     "min": 1,
+     "max": null,
+     "p": 0.12,
+     "due": 13,
+     "got": 0,
+     "held": false
+    },
+    {
+     "on": "vp",
+     "who": 3,
+     "min": 24,
+     "max": null,
+     "p": 0.85,
+     "due": 13,
+     "got": 70,
+     "held": true
+    }
+   ],
+   "verdict": {
+    "right": true,
+    "surprise": 0,
+    "lesson": "One die cannot offset Battle Blessing, and Pyrrhic Defeat would have paid the Jungle even in defeat."
+   }
+  }
+ ],
+ "debriefs": {
+  "0": {
+   "strategy": "The game is won by holding worship of, or owning an Affluence idol on, a people with several Steal modifiers and many neighbours. The Jungle stood on the centre, bordered five peoples and had 3 Steal modifiers. Each Steal took up to 4 gold from each of them, dropped Regard far enough to start wars, and the wars' spoils drew more Steals. In one turn it paid 90 VP to Dune, against 5 to 17 VP for a normal good turn elsewhere. My plan of matching a rival's idols to take worship worked every time, but on peoples that were being robbed. The decisive mistake was putting my idols on quiet edges, so I had no claim on the Jungle.",
+   "surprises": [
+    "The turn 6 Jungle Steal and its spoils took Dune from 13 to 103 VP and ended Era 1 in one turn, while I had 12 VP.",
+    "Matching one idol is enough to take worship, so Birch and I swapped Mesa and Plains like clockwork.",
+    "My experimental Change on turn 2 was not worse: the Expand modifier made the first land free and lost no time.",
+    "The contested centre, which I avoided as a trap, made the whole game: it carried two idols and touched everyone.",
+    "Restraining a stacked pool can leave the same card three times in a row, which is more like a boost than a restraint."
+   ],
+   "mismatches": [
+    "Steal sounds petty and Trade prosperous, but Steal with 3 modifiers on a central people out-earned every trader many times over, and Affluence, an idol of wealth, was best served by robbery.",
+    "Regard fell to -170 and nothing worse happened than at -2. Universal hatred ought to bring ruin, but it was pure profit.",
+    "War ought to be costly for the hated, but the Jungle fought up to five wars at once at no penalty and drew spoils from each one it won.",
+    "Expanding looks like the glorious path, but Plains, the largest people, stalled at 4 lands because land cost more than thieves left it.",
+    "Turn the Other Cheek sounds like peace, but the next Steal restarted the war at once.",
+    "'The River will not Steal for now' was followed by the River stealing, because Restrain seems to remove one card, not the type."
+   ],
+   "questions": [
+    "Can anyone stop a central thief once it is running, other than by winning its guidance? I found no other lever.",
+    "Would the Jungle have run away without the Affluence idol, on Battle alone?",
+    "Does Restrain remove one card or the whole type? The rules say type; the River and Mountain kept stealing after being told not to.",
+    "How much of Dune's win came from the Fae affinity that let it win the turn 11 tie for the Jungle?",
+    "I never tested Steal on my opening turn, which could have won spoils from the unguided Jungle. Was it the better first move?"
+   ],
+   "dull": [
+    "Shape offers of cards for agendas the people did not have: Havoc for a people without Change, and two Steal cards for Plains.",
+    "Supporting my own people in a war: I never saw a reason to do otherwise.",
+    "Picking a place for an Expand that could not be paid for.",
+    "The final ejections, where stacking the best card was obvious."
+   ]
+  },
+  "1": {
+   "strategy": "Put Affluence on the people that touches the most neighbours and has the most Steal, then hold worship while wars multiply spoils. Gold gained in one crowded war turn beats everything Sprawl or Battle can do. Follow into factions another spirit has just left, with one matching idol, to inherit theirs.",
+   "surprises": [
+    "Spoils Trades count everyone who traded or expanded that turn plus every other spoils trade: 18 gold and 72 VP in one turn from two-land Mesa.",
+    "Sprawl earned me 5 VP in the whole game. The Expand-heavy Plains grew exactly once under me and never again after turn 6.",
+    "The central Jungle with +3 Steal went from 0 to 191 gold and paid Cedar 140 VP in one turn; with only three lands it could not be stopped.",
+    "Worship is a revolving door: a one-idol tie flips it, so Ash and I swapped Mesa and Plains, each improving the pool for the other.",
+    "Failing an Expand on purpose (3 gold) was among my best moves."
+   ],
+   "mismatches": [
+    "Expanding Dwarves with an idol of Sprawl sounded like an empire and was starved: Steal resolves before Expand, so visible gold is not spendable gold.",
+    "Winning a glorious war over a one-land people gave nothing: several victors chose the same land and all failed.",
+    "The meek market (Trade as spoils) was the strongest prize; conquest was weak.",
+    "Glory in War drew twice and still won no land.",
+    "Betraying my own people cost them no land; losing a war costs almost nothing.",
+    "The Fae, hated by all at -170 Regard, suffered nothing for it: hatred has no price.",
+    "Mesa turning the other cheek never stopped the Fae attacking it again."
+   ],
+   "questions": [
+    "Is there any counter to an Affluence thief in the centre besides being the one who guides it?",
+    "Is Amplified Change meant to give only one modifier when Change comes from spoils?",
+    "Should Restrain remove every copy of an agenda? 'Will not Steal' was followed by a Steal.",
+    "Is Spoils Expand meant to cost gold? Plains failed one for 'not enough gold' although the rules say only that it takes land.",
+    "Is Sprawl ever competitive when costs rise with every land, while Affluence income rises with every war?"
+   ],
+   "dull": [
+    "Expand targets for a people that cannot pay",
+    "Ground choices when neither tile holds an idol",
+    "Shape, Adapt and Change for a people with no idols",
+    "Eject swaps in Dusk once a leader is a turn or two from winning",
+    "Agenda with one card dealt against an obvious scorer"
+   ]
+  }
+ }
+}
